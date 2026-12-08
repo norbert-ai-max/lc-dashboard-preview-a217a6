@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finmile x Life Couriers - UK Dashboard, Version 5, Global Map and Scorecards (Visuals, Example Data)</title>
+<style>
+/* Tokens, type, sidebar, cards, badges, buttons and tables copied from the Finmile Autonomy app (src/styles.css, main, 19 Nov 2026). */
+@font-face{font-family:"DM Sans";src:url(assets/DMSans-var.ttf);font-weight:100 1000}
+:root{font-family:"DM Sans",Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;color:#1a1a1a;background:#f8f8f1;-webkit-font-smoothing:antialiased;
+--ink:#1a1a1a;--canvas:#f8f8f1;--panel:#fff;--muted:#f1f1ea;--soft:#ebebe2;--text-secondary:#45453f;--text-muted:#5f5f57;--border:#e1e1d7;--border-strong:#d2d2c7;--green:#2f9463;--green-soft:#e9f3ec;--amber:#dd9a3a;--amber-soft:#faf1df;--red:#cf4444;--red-soft:#faeceb;--sidebar:244px;--radius:6px;--radius-sm:4px;--radius-lg:8px}
+*{box-sizing:border-box}body{margin:0;min-width:1280px;min-height:100vh;background:var(--canvas);font-size:13px}
+h1,h2,h3,p{margin-top:0}
+h1{margin-bottom:7px;font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.04em}
+h2{margin-bottom:3px;font-size:16px;font-weight:700;letter-spacing:-.025em}
+h3{margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:-.02em}
+p{color:var(--text-muted);line-height:1.55}
+a{color:inherit;text-decoration:none;cursor:pointer}
+svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);display:flex;flex-direction:column;background:var(--canvas);border-right:1px solid var(--border);z-index:5}
+.brand{height:66px;padding:0 19px;display:flex;align-items:center}.brand img{height:22px}
+.switch{margin:0 11px 8px;position:relative}
+.switch summary{list-style:none;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer}
+.switch summary::-webkit-details-marker,.more summary::-webkit-details-marker{display:none}
+.switch b{display:block;font-size:13px}.switch small{color:var(--text-muted);font-size:11.5px}
+.switch .menu{position:absolute;left:0;right:0;top:calc(100% + 4px);padding:5px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 12px 35px rgba(20,20,15,.08);z-index:6}
+.switch .menu a{display:flex;justify-content:space-between;padding:8px 9px;border-radius:var(--radius-sm);font-size:13px}.switch .menu a:hover{background:var(--muted)}
+.switch .menu small{display:block;padding:7px 9px 4px}
+.sidebar-nav{flex:1;padding:4px 11px}
+.nav-item{width:100%;min-height:40px;padding:0 11px;display:flex;align-items:center;gap:10px;border-radius:var(--radius-sm);color:var(--text-muted);font-size:13.5px;font-weight:500}
+.nav-item:hover{color:var(--ink);background:var(--muted)}.nav-item.active{color:var(--ink);background:var(--soft);font-weight:700}
+.sidebar-bottom{padding:12px;border-top:1px solid var(--border)}
+.demo-note{padding:10px 11px;display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid var(--border);border-radius:var(--radius)}
+.demo-note img{height:24px;width:auto;align-self:flex-start}.demo-note small{color:var(--text-muted);font-size:11.5px;line-height:1.45}
+.src-t{margin-top:9px;padding:8px 7px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);cursor:pointer;user-select:none}
+.src-t b{width:28px;height:16px;border-radius:8px;background:var(--border-strong);position:relative;display:block;flex:none}
+.src-t b:after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+body.src .src-t b{background:var(--ink)}body.src .src-t b:after{left:14px}body:not(.src) .s{display:none!important}
+main{margin-left:var(--sidebar)}
+.page{width:min(1280px,100%);margin:0 auto;padding:31px 32px 70px}
+.page-header{margin-bottom:20px;display:flex;justify-content:space-between;gap:22px}
+.eyebrow{margin-bottom:7px;color:var(--text-muted);font-size:12px;font-weight:600}
+.sub{max-width:700px;margin-bottom:0;font-size:13.5px}
+.filters{display:flex;gap:8px;align-items:flex-start}
+.f{min-height:37px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;color:#33332f;background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;white-space:nowrap}
+.f small{color:var(--text-muted);font-weight:500;font-size:12.5px}.f svg{width:14px;height:14px;color:var(--text-muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 20px}.tiles.k6{grid-template-columns:repeat(6,1fr);gap:12px}
+.t,.c{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(26,26,26,.016);position:relative;min-width:0;display:block}
+.t{padding:18px}.c{padding:20px 22px}
+a.t:hover,.drow:hover{border-color:var(--border-strong);background:#fdfdfa}
+.t .l{display:flex;align-items:center;gap:9px;min-height:32px;line-height:1.25;font-weight:600;font-size:12.5px;color:var(--text-secondary)}
+.home-icon{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:var(--muted);color:var(--text-secondary);flex:none}
+.t.warn .home-icon{background:var(--amber-soft);color:var(--amber)}.t.bad .home-icon{background:var(--red-soft);color:var(--red)}
+.t .n{font-size:32px;font-weight:700;letter-spacing:-.04em;line-height:1;margin:14px 0 8px}
+.t .d{font-size:12px;color:var(--text-muted);line-height:1.45}
+.k6 .t{padding:14px 15px}.k6 .t .n{font-size:24px;margin:10px 0 6px}.k6 .home-icon{display:none}.k6 .t .l{min-height:0}
+.up{color:#238555;font-weight:700}.dn{color:#b43d3d;font-weight:700}
+.chip,.s{width:fit-content;min-height:22px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;border-radius:var(--radius-sm);font-size:12px;font-weight:700;white-space:nowrap;border:1px solid var(--border-strong);color:var(--text-secondary);background:#fff}
+.chip.g{color:#238555;background:var(--green-soft);border-color:#d2eedf}.chip.a{color:#9d641c;background:var(--amber-soft);border-color:#f5e4c9}.chip.r{color:#b43d3d;background:var(--red-soft);border-color:#f6dada}.chip.n{color:var(--text-muted);background:var(--muted);border-color:var(--muted)}
+.s{font-size:11px;min-height:20px;padding:1px 7px;font-weight:600;color:var(--text-muted)}.s.os,.s.mx{color:var(--ink);background:var(--soft);border-color:var(--border)}
+.t .s{margin-top:11px}.c>.s{position:absolute;top:19px;right:22px}
+.grid{display:grid;gap:20px;align-items:start}.grid>*{min-width:0}
+.c .h{margin:0 0 16px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{padding:10px 12px;color:#82827a;background:var(--canvas);border-block:1px solid var(--border);font-size:12px;font-weight:600;text-align:left;line-height:1.25;vertical-align:bottom}
+td{padding:12px;border-bottom:1px solid var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td b{font-weight:700}
+td small{display:block;color:var(--text-muted);font-size:11.5px;margin-top:2px;font-weight:400}
+tr.ok{display:none}.showok tr.ok{display:table-row}
+tr.okt td{cursor:pointer;color:var(--text-secondary);background:#fcfcf8}tr.okt i{float:right;font-style:normal;font-weight:600;font-size:12px;color:var(--ink)}
+.showok tr.okt i{visibility:hidden}
+.dl{font-weight:700;border-bottom:1px solid var(--border-strong)}.dl:hover{border-color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px}
+.bar{display:inline-block;height:6px;border-radius:3px;background:var(--soft);width:90px;vertical-align:middle;margin-right:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.row:first-of-type{padding-top:0}.row:last-child{border:0;padding-bottom:0}.row b{font-weight:600}.row small{display:block;color:var(--text-muted);font-size:11.5px;margin-top:3px}
+.lnk2{min-height:31px;padding:0 10px;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:#33332f;background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);white-space:nowrap}.lnk2 svg{width:13px;height:13px}
+.brief{padding:26px 28px 24px;background:var(--ink);color:#f8f8f1;border-radius:var(--radius-lg);margin-bottom:16px}
+.brief .by{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:#bcbcb1;margin-bottom:14px}
+.brief h2{font-size:25px;line-height:1.22;letter-spacing:-.035em;max-width:860px;margin-bottom:10px}
+.brief p{color:#d2d2c7;font-size:14.5px;line-height:1.6;max-width:860px;margin:0}.brief b{color:#fff}
+.ask{display:flex;gap:8px;margin-top:20px;max-width:860px}
+.ask div{flex:1;min-height:42px;padding:0 14px;display:flex;align-items:center;gap:10px;color:#bcbcb1;background:#262624;border:1px solid #45453f;border-radius:var(--radius-sm);font-size:13px}
+.ask span{min-height:42px;padding:0 17px;display:inline-flex;align-items:center;color:var(--ink);background:#f8f8f1;border-radius:var(--radius-sm);font-weight:700;font-size:12.5px}
+.item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:13px;align-items:start;padding:16px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border:0;padding-bottom:0}.item:first-of-type{padding-top:0}
+.item p{margin:0 0 9px;font-size:12.5px;line-height:1.55;color:var(--text-secondary)}.ev{display:flex;gap:6px;flex-wrap:wrap}
+.rk{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:var(--muted);flex:none}
+.rk.r{background:var(--red-soft);color:#b43d3d}.rk.a{background:var(--amber-soft);color:#9d641c}.rk.g{background:var(--green-soft);color:#238555}
+.drow{display:grid;grid-template-columns:30px minmax(0,1fr) 54px 44px;gap:12px;align-items:center;padding:9px 8px;margin:0 -8px;border:1px solid transparent;border-radius:var(--radius);font-size:13px}
+.drow small{display:block;color:var(--text-muted);font-size:11.5px;margin-top:1px}.drow .mv{font-size:12px;text-align:right}
+.ainote{margin:0 0 20px;padding:12px 16px;display:flex;gap:11px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--text-secondary);background:#fff;border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:var(--radius)}.ainote b{color:var(--ink)}.ainote svg{margin-top:2px}
+.sec{margin:26px 0 10px;font-size:12px;font-weight:600;color:var(--text-muted)}
+.more{background:#fff;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px}
+.more summary{list-style:none;padding:14px 18px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.more summary>span:first-child{flex:1;display:flex;align-items:baseline;gap:12px;min-width:0}.more summary b{font-size:13.5px;white-space:nowrap}.more summary small{color:var(--text-muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more summary svg{color:var(--text-muted);transition:transform .15s}.more[open] summary svg{transform:rotate(180deg)}.more[open] summary{border-bottom:1px solid var(--border)}
+.more .in{padding:18px}.more .s{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#scrim{position:fixed;inset:0;background:rgba(26,26,26,.28);opacity:0;pointer-events:none;transition:opacity .15s;z-index:9}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:440px;padding:26px 26px 40px;background:var(--canvas);border-left:1px solid var(--border);transform:translateX(100%);transition:transform .18s;z-index:10;overflow-y:auto}
+body.nt #drawer,body.nt #scrim{transition:none}
+body.dr #scrim{opacity:1;pointer-events:auto}body.dr #drawer{transform:none}
+#drawer h1{font-size:26px}#drawer .cl{position:absolute;top:22px;right:22px}
+#drawer .c{margin-top:14px;padding:16px 18px}
+.dscore{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font-size:13px}.dscore .chip{font-size:20px;min-height:38px;padding:2px 13px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 90px 40px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px}.arow:last-child{border:0}
+.arow small{display:block;color:var(--text-muted);font-size:11.5px;margin-top:2px}.arow .bar{width:90px;margin:0}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--text-secondary);margin-top:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ink);margin-right:6px}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--muted);border:1px solid var(--border);border-radius:var(--radius)}
+.seg a{padding:6px 12px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;color:var(--text-muted);white-space:nowrap}
+.seg a.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(26,26,26,.08)}
+.lbbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}.lbbar small{color:var(--text-muted);font-size:12px;margin-right:2px}
+td small{display:block;color:var(--text-muted);font-size:11.5px;font-weight:400}
+.ldbar{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}.ldbar:last-child{border-bottom:0}
+.ldbar .trk{position:relative;height:10px;background:var(--soft);border-radius:5px}.ldbar .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--ink)}.ldbar .trk i.over{background:var(--amber)}.ldbar .trk b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.cellk{cursor:pointer;display:inline-block;border-radius:var(--radius-sm)}.cellk:hover .chip{box-shadow:0 0 0 2px var(--border-strong)}
+.mi{width:92px;min-height:32px;padding:4px 8px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:#fff;font:inherit;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}.mi:focus{outline:2px solid var(--ink);outline-offset:1px}
+/* Ask panel */
+#chat{display:flex;flex-direction:column;gap:12px;margin:16px 0 14px}
+.cu{align-self:flex-end;max-width:85%;background:var(--ink);color:#f8f8f1;padding:10px 13px;border-radius:12px 12px 2px 12px;font-size:13px;line-height:1.45}
+.ca{align-self:flex-start;max-width:96%;background:#fff;border:1px solid var(--border);border-radius:12px 12px 12px 2px;padding:14px 15px;font-size:13px;line-height:1.55}
+.ca p{margin:0 0 9px;color:var(--text-secondary)}.ca p:last-child{margin:0}
+.cst{display:flex;flex-direction:column;gap:3px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);color:var(--text-muted);font-size:11.5px}.cst span{display:flex;gap:6px;align-items:center}.cst svg{width:13px;height:13px;color:var(--green)}
+.cact{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.cact .pri{background:var(--ink);color:#f8f8f1;border-color:var(--ink)}
+.cfile{display:flex;gap:11px;align-items:center;justify-content:space-between;padding:11px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--canvas);margin:4px 0 10px}.cfile b{display:block}.cfile small{color:var(--text-muted);font-size:11.5px}
+.cmail{border:1px solid var(--border);border-radius:var(--radius);background:var(--canvas);padding:11px 12px;margin:4px 0 10px;font-size:12.5px}.cmail small{display:block;color:var(--text-muted);font-size:11.5px;margin-bottom:6px}
+.ca .row{padding:7px 0;font-size:12.5px}.ca .arow{padding:7px 0}
+#sug{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 14px}#sug small{color:var(--text-muted);font-size:11.5px}#sug a{cursor:pointer;white-space:normal;text-align:left;min-height:30px}
+@media(min-width:821px){body.chat #drawer{width:560px}}
+/* Phone and small tablet */
+@media(max-width:820px){
+body{min-width:0}
+.sidebar{position:sticky;inset:auto;top:env(safe-area-inset-top,0px);width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--border);z-index:8}
+.brand{height:52px;padding:0 16px}.brand img{height:20px;width:auto}
+.switch{margin:0 12px 0 auto}.switch summary{padding:6px 10px}.switch summary small{display:none}.switch .menu{left:auto;right:0;width:250px}
+.sidebar-nav{flex:0 0 100%;display:flex;gap:4px;overflow-x:auto;padding:2px 12px 8px;scrollbar-width:none}.sidebar-nav::-webkit-scrollbar{display:none}
+.nav-item{width:auto;flex:none;min-height:34px;padding:0 10px;font-size:13px;white-space:nowrap}
+.sidebar-bottom{display:none}
+main{margin-left:0}
+.page{width:100%;padding:18px max(16px,env(safe-area-inset-right,0px)) 50px max(16px,env(safe-area-inset-left,0px))}
+.page-header{flex-direction:column;gap:12px;margin-bottom:16px}.filters{flex-wrap:wrap}
+h1{font-size:25px}
+.tiles,.tiles.k6{grid-template-columns:1fr 1fr!important;gap:10px}
+.t{padding:14px}.t .n{font-size:22px!important;overflow-wrap:anywhere}
+.grid{grid-template-columns:1fr!important;gap:14px}
+.brief{padding:18px 16px}.brief h2{font-size:19px}.ask{flex-wrap:wrap}
+.c{padding:16px;overflow-x:auto}.c table{min-width:540px}
+.item{grid-template-columns:30px minmax(0,1fr)}.item .lnk2{grid-column:2;justify-self:start}
+.row{flex-wrap:wrap}.seg{flex-wrap:wrap}.lbbar{gap:8px}
+.more summary{padding:12px 14px;gap:8px}.more summary span{min-width:0}.more summary small{display:block;margin:2px 0 0}.more .in{overflow-x:auto}
+.ldbar{grid-template-columns:86px 1fr 64px;gap:8px}
+#drawer{width:100%;padding:20px 16px 40px}
+}
+.switch .menu a.on{background:var(--soft);font-weight:700}a.f{cursor:pointer;background:var(--ink)!important;color:#f8f8f1!important;border-color:var(--ink)!important}
+.fg{width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px var(--border);vertical-align:-2px;margin-right:8px;flex:none}.bc{border-bottom:1px solid var(--border-strong)}.bc:hover{border-color:var(--ink)}.switch .menu{max-height:calc(100vh - 150px);overflow-y:auto}.switch .menu a span{display:inline-flex;align-items:center;gap:0}.switch .menu a span .chip{margin-left:7px}.f .fg{margin-right:0}
+.cont{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 20px}.cont .c{cursor:pointer}.cont .c:hover{border-color:var(--border-strong);background:#fdfdfa}.cont .fgs{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 12px}.cont .fgs .fg{margin:0}.cont .n{font-size:28px;font-weight:700;letter-spacing:-.04em}
+@media(max-width:820px){.cont{grid-template-columns:1fr}}
+
+/* Version 5: map, scorecards */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start;margin:0 0 20px}
+.mapc{position:relative;padding:0;overflow:hidden;background:var(--canvas)}
+.mapc canvas{display:block;width:100%;cursor:grab;touch-action:pan-y}
+.mapc canvas.pt{cursor:pointer}
+.mlegend{position:absolute;left:14px;bottom:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:8px 12px;background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:var(--radius);font-size:11.5px;color:var(--text-secondary);max-width:calc(100% - 80px)}
+.mlegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mlegend i.sq{border-radius:2px}
+.mzoom{position:absolute;right:14px;top:14px;display:grid;gap:6px}
+.mzoom a{display:grid;place-items:center;width:34px;height:34px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;user-select:none}
+.mzoom a:hover{border-color:var(--border-strong)}
+.mtitle{position:absolute;left:14px;top:14px;padding:8px 12px;background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:var(--radius);font-size:12px;color:var(--text-muted)}
+.mtitle b{display:block;font-size:15px;color:var(--ink);letter-spacing:-.01em}
+#mtip{position:absolute;display:none;pointer-events:none;min-width:190px;max-width:250px;padding:10px 12px;background:var(--ink);color:#fff;border-radius:var(--radius);font-size:12px;line-height:1.45;z-index:3;box-shadow:0 6px 20px rgba(26,26,26,.18)}
+#mtip b{display:block;font-size:13.5px;margin-bottom:3px}
+#mtip span{display:flex;justify-content:space-between;gap:14px;color:#d9d9d0}
+#mtip span em{font-style:normal;color:#fff;font-weight:600}
+#mtip small{display:block;margin-top:6px;color:#b9b9b0}
+.mside{max-height:600px;overflow:auto}
+.mside .drow{grid-template-columns:30px minmax(0,1fr) auto}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;margin:0 0 20px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.wrow:last-child{border:0}
+.wrow small{display:block;color:var(--text-muted);font-size:11.5px;margin-top:1px}
+.wrow .bar{width:100%}
+.cardsw td{vertical-align:middle}
+.sctag{display:inline-flex;align-items:center;gap:6px}
+a.f{cursor:pointer}
+@media(min-width:821px){.page-header{flex-wrap:wrap}.page-header>div:first-child{flex:1 1 420px}}.page-header .filters{flex-wrap:wrap}
+a.f.cardf{background:#fff!important;color:var(--ink)!important;border-color:var(--border)!important}a.f.cardf small{color:var(--text-muted)}a.f.cardf:hover{border-color:var(--border-strong)}
+.kdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+@media(max-width:1100px){.mapwrap{grid-template-columns:1fr}.mside{max-height:none}}
+@media(max-width:820px){.g3,.g2{grid-template-columns:1fr;gap:14px}.mlegend{font-size:10.5px;gap:8px;padding:6px 8px}.mtitle{display:none}}
+</style></head><body>
+<aside class="sidebar"><div class="brand"><img src="assets/finmile-lockup-black.png" alt="Finmile"></div>
+<details class="switch"><summary><span><b id="scn">Global</b><small id="scs">15 countries</small></span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="menu" id="depmenu"></div></details>
+<div class="sidebar-nav" id="nav"></div>
+<div class="sidebar-bottom"><div class="demo-note"><img src="assets/life-couriers-logo.png" alt="Life Couriers"><small>Head office view. Every figure on these screens is example data. The 15 countries are real. Outside the UK, the regions and depots are examples. Each country is scored on its own scorecard.</small></div>
+<label class="src-t" onclick="document.body.classList.toggle('src')"><b></b>Show where numbers come from</label></div></aside>
+<main><div class="page" id="main"></div></main>
+<div id="scrim" onclick="closeDrawer()"></div><aside id="drawer"></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="assets/world.js"></script>
+<script src="assets/icons.js"></script>
+<script>
+const IC=window.IC||{};
+const ico=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
+const S={os:['os','Finmile OS'],au:['au','Autonomy'],mx:['mx','OS + Autonomy'],mn:['mn','Entered by you']};
+const src=k=>`<span class="s ${S[k][0]}">${S[k][1]}</span>`;
+const tile=(icon,label,n,d,s,cls='',k='')=>`<${k?`a href="#${k}"`:'div'} class="t ${cls}"><div class="l"><span class="home-icon">${ico(icon)}</span>${label}</div><div class="n">${n}</div><div class="d">${d}</div>${src(s)}</${k?'a':'div'}>`;
+const up=t=>`<span class="up">&#9650; ${t}</span>`,dng=t=>`<span class="up">&#9660; ${t}</span>`,upb=t=>`<span class="dn">&#9650; ${t}</span>`;
+const chip=(t,c)=>`<span class="chip ${c}">${t}</span>`;
+const pc=(v,g=95,a=90)=>chip(v.toFixed(1)+'%',v>=g?'g':v>=a?'a':'r');
+const bar=v=>`<span class="bar"><i style="width:${v}%"></i></span>`;
+const fmt=n=>n.toLocaleString('en-GB');
+const head=(t,d)=>`<div class="page-header"><div><p class="eyebrow">Life Couriers${path().map((p,i,a)=>' / '+(i<a.length-1?`<a class="bc" onclick="setScope('${p[0]}','${p[0]=='global'?'':p[1]}')">${p[1]}</a>`:p[1])).join('')}</p><h1>${t}</h1><p class="sub">${d}</p></div><div class="filters">${SC.t=='global'?'':(p=>`<a class="f" onclick="setScope('${p[0]}','${p[0]=='global'?'':p[1]}')">Up to ${p[1]}</a>`)(path().slice(-2)[0])}<div class="f"><small>Showing</small>${SC.t=='country'?flag(SC.n):''}${scl()}</div>${exHere()?chip('Example regions and depots','n').replace('class="chip n"','class="chip n" style="min-height:37px"'):''}${cardChip()}<div class="f"><small>Period</small>Last 4 weeks${ico('chevron-down')}</div><span class="chip n" style="min-height:37px">Example data</span></div></div>`;
+const note=t=>`<div class="ainote">${ico('sparkles')}<span><b>This week:</b> ${t}</span></div>`;
+const more=(t,sm,inner,s)=>`<details class="more"><summary><span><b>${t}</b><small>${sm}</small></span>${s?src(s):''}${ico('chevron-down')}</summary><div class="in">${inner}</div></details>`;
+const dl=n=>`${CTRY[n]?flag(n):''}<a class="dl" onclick="drill('${n}')">${n}</a>`;
+const rows=a=>a.map(r=>`<div class="row"><div>${r[2]?`<b>${r[0]}</b><small>${r[2]}</small>`:r[0]}</div><div>${r[1]}</div></div>`).join('');
+// A table that shows what needs attention and folds everything on target into one line.
+const split=(cols,list,isOk,row,okWords)=>{const bad=list.filter(x=>!isOk(x)),ok=list.filter(isOk);
+ return `<table><tr>${cols.map((c,i)=>`<th${i?' class="num"':''}>${c}</th>`).join('')}</tr><tbody>${bad.map(row).join('')}${ok.length?`<tr class="okt" onclick="this.parentNode.classList.toggle('showok')"><td colspan="${cols.length}"><span class="dot" style="background:var(--green)"></span><b>${okWords||ok.length+' on target'}</b><i>Show</i></td></tr>${ok.map(x=>row(x).replace('<tr','<tr class="ok"')).join('')}`:''}</tbody></table>`};
+
+// Example data only. Depot names are real, every figure is invented.
+
+// ---- Version 5: scorecards. Each country is scored on its own card. Areas, weights and levels are examples until set with each team.
+const SCD={
+ emp:{n:'Employed Drivers',s:'Own drivers and own vans. The card built with the UK team.',areas:[['Delivery',25,'Deliveries correct out of deliveries made'],['Checks',20,'Both vehicle checks, depot checks'],['Fleet',20,'New damage, faults left open, accidents'],['MDR',15,'Packets correct out of packets counted'],['Hours',10,'Hours over 7 on the road, time and a half'],['Miles',10,'Miles driven over plan']],
+  shown:[['Miles, drops and pieces an hour','Shown, not scored'],['Failed deliveries','Shown, never counted against a driver or a depot']]},
+ ic:{n:'Independent Contractors',s:'Contractors with their own vehicles. Built from the Americas operations scorecard.',areas:[['On-Time Pickup',20,'Pickups made inside the window'],['On-Time Delivery',20,'Deliveries made inside the window'],['Scanning',15,'Parcels scanned at every step'],['Complaints',15,'Customer complaints for every 10,000 deliveries'],['Key Accounts',10,'Service level on named key accounts'],['Vehicle Utilisation',10,'Definition to agree with the US team'],['Contractor Turnover',10,'Contractors who left in the quarter']],
+  shown:[['Cost per drop','Shown, not scored'],['Pool-to-target','To define with the US team'],['Hours of service','Company drivers only. Hours are not tracked for contractors'],['Gross margin','Needs Life Couriers data']]}};
+const CARD={'United States':'ic'};
+function cardOf(c){return CARD[c]||'emp'}
+const ICK=['sP','sO','sS','sQ','sK','sV','sT'],ICW=[.2,.2,.15,.15,.1,.1,.1];
+function arIC(d){d.ar=[['On-Time Pickup',d.sP,`${d.otp}% of pickups on time`],['On-Time Delivery',d.sO,`${d.ot}% of deliveries on time`],['Scanning',d.sS,`${d.scan}% of parcels scanned at every step`],['Complaints',d.sQ,`${d.cmp} complaints for every 10,000 deliveries`],['Key Accounts',d.sK,`${d.ka}% service on key accounts`],['Vehicle Utilisation',d.sV,`${d.vu}% vehicle utilisation`],['Contractor Turnover',d.sT,`${d.turn}% of contractors left this quarter`]];
+ d.low=[...d.ar].sort((a,b)=>a[1]-b[1])[0];d.high=[...d.ar].sort((a,b)=>b[1]-a[1])[0];return d}
+function rescore(d){d.card=cardOf(DEPC[d.n]);d.h7=d.card=='ic'?0:d.h7o;
+ d.sP=cl((d.otp-85)/14*100);d.sO=cl((d.ot-85)/14*100);d.sS=cl((d.scan-85)/14.5*100);d.sQ=cl(100-d.cmp*2.6);d.sK=cl((d.ka-85)/14.5*100);d.sV=cl((d.vu-50)/45*100);d.sT=cl(100-d.turn*2.8);
+ fin(d);if(d.card=='ic'){d.score=Math.round(ICK.reduce((a,k,i)=>a+d[k]*ICW[i],0));d.prev=d.score+d.po}return d}
+// Where each site is. UK sites are real places. Everywhere else the city is real and the site is an example.
+const LL={Kent:[51.27,.52],Luton:[51.88,-.42],Exeter:[50.72,-3.53],Nottingham:[52.95,-1.15],Portsmouth:[50.82,-1.09],Cambridge:[52.2,.12],NCHC:[52.63,1.3],York:[53.96,-1.08],
+ Hamburg:[53.55,9.99],Hanover:[52.37,9.73],Munich:[48.14,11.58],Stuttgart:[48.78,9.18],Paris:[48.86,2.35],Lille:[50.63,3.06],Lyon:[45.76,4.84],Marseille:[43.3,5.37],
+ Antwerp:[51.22,4.4],Ghent:[51.05,3.72],Liege:[50.63,5.57],Charleroi:[50.41,4.44],Prague:[50.08,14.44],Plzen:[49.74,13.37],Brno:[49.2,16.61],Ostrava:[49.82,18.26],
+ Milan:[45.46,9.19],Turin:[45.07,7.69],Rome:[41.9,12.5],Naples:[40.85,14.27],Stockholm:[59.33,18.07],Uppsala:[59.86,17.64],Gothenburg:[57.71,11.97],Malmo:[55.6,13],
+ Bucharest:[44.43,26.1],Ploiesti:[44.94,26.02],Cluj:[46.77,23.6],Brasov:[45.65,25.6],Vienna:[48.21,16.37],Graz:[47.07,15.44],Salzburg:[47.8,13.04],Innsbruck:[47.27,11.4],
+ Copenhagen:[55.68,12.57],Roskilde:[55.64,12.08],Aarhus:[56.16,10.2],Aalborg:[57.05,9.92],Zurich:[47.37,8.54],Basel:[47.56,7.59],Geneva:[46.2,6.14],Lausanne:[46.52,6.63],
+ Newark:[40.74,-74.17],Atlanta:[33.75,-84.39],Dallas:[32.78,-96.8],Phoenix:[33.45,-112.07],'Mexico City':[19.43,-99.13],Puebla:[19.04,-98.2],Monterrey:[25.69,-100.32],Guadalajara:[20.67,-103.35],
+ Tegucigalpa:[14.07,-87.19],Comayagua:[14.46,-87.64],'San Pedro Sula':[15.5,-88.03],'La Ceiba':[15.78,-86.79],Bangkok:[13.76,100.5],Ayutthaya:[14.35,100.57],'Chiang Mai':[18.79,98.98],'Chiang Rai':[19.91,99.83]};
+const LINES={'United Kingdom':['Direct-to-Patient','Radiopharma'],Germany:['Stem Cell OBC','Radiopharma','Life Science','Pharma Freight','Emergency Logistics'],France:['Radiopharma'],Belgium:['Radiopharma'],Austria:['Emergency Logistics'],'Czech Republic':['Emergency Logistics'],Italy:['Emergency Logistics'],Romania:['Emergency Logistics'],Switzerland:['Life Science'],'United States':['Radiopharma','Direct-to-Patient']};
+const cur=c=>c=='United Kingdom'?'£':c=='United States'?'$':'€';
+function initCards(){DALL.forEach(d=>{const c=DEPC[d.n],us=c=='United States',r=rng('ic'+d.n),R=(a,b)=>a+r()*(b-a),cb=rng('country'+c)()*2-1;
+ d.h7o=d.h7;d.ll=LL[d.n];d.otp=+Math.min(99.6,R(93.5,98.8)+cb).toFixed(1);d.scan=+Math.min(99.8,R(93,99.4)+cb).toFixed(1);
+ d.cmp=d.ex?+Math.max(1.5,R(3,13)-cb*2).toFixed(1):+(d.e*1.3/d.o*10000).toFixed(1);d.ka=+Math.min(99.8,R(94,99.4)+cb*.6).toFixed(1);d.vu=Math.round(R(70,93));d.turn=+R(3,12).toFixed(1);
+ const t=us?7.5:c=='United Kingdom'?4.8:5.6;d.cpt=t;d.cpd=+(t*R(.86,1.2)).toFixed(2);
+ const ic=us?Math.round(R(72,88)):c=='United Kingdom'?Math.round(R(10,24)):Math.round(R(5,30)),ve=Math.round(R(4,14));d.mix=[100-ic-ve,ic,ve];
+ d.own=!d.ex||r()>.18;const L=LINES[c]||['Pharma Freight'];d.line=L[Math.floor(r()*L.length)]});
+ DALL.forEach(rescore)}
+function grpX(g,ds){['otp','scan','cmp','ka','turn','cpd','cpt'].forEach(k=>g[k]=+wsum(ds,k).toFixed(k=='cpd'||k=='cpt'?2:1));g.vu=Math.round(wsum(ds,'vu'));ICK.forEach(k=>g[k]=Math.round(wsum(ds,k)));
+ g.mix=[0,1,2].map(i=>Math.round(ds.reduce((a,d)=>a+d.mix[i]*d.o,0)/ds.reduce((a,d)=>a+d.o,0)));g.cards=[...new Set(ds.map(d=>d.card))];g.card=g.cards.length==1?g.cards[0]:'';g.ownk=ds.filter(d=>d.own).length;return g}
+// ---- end of scorecard block
+const DALL=[
+ {n:'Kent',o:9840,su:99.6,ot:97.9,f:39,e:4,ck:96.2,fl:24,rm:41200,am:43900,acc:0},
+ {n:'Luton',o:7310,su:99.4,ot:97.1,f:44,e:5,ck:94.8,fl:18,rm:30800,am:33700,acc:1},
+ {n:'Exeter',o:6120,su:98.9,ot:94.6,f:67,e:11,ck:91.5,fl:17,rm:38900,am:44100,acc:1},
+ {n:'Nottingham',o:5480,su:99.5,ot:97.4,f:27,e:3,ck:97.8,fl:13,rm:24600,am:25900,acc:0},
+ {n:'Portsmouth',o:4960,su:99.2,ot:96.0,f:40,e:6,ck:88.4,fl:14,rm:22300,am:25200,acc:2},
+ {n:'Cambridge',o:2870,su:99.5,ot:97.6,f:14,e:2,ck:95.9,fl:8,rm:17400,am:18300,acc:0},
+ {n:'NCHC',o:2210,su:99.7,ot:98.2,f:7,e:1,ck:97.1,fl:6,rm:9800,am:10200,acc:0},
+ {n:'York',o:1630,su:98.7,ot:93.9,f:21,e:7,ck:89.9,fl:5,rm:11900,am:13800,acc:0}];
+let D=DALL;
+const cl=v=>Math.max(0,Math.min(100,Math.round(v)));
+const arOf=d=>{if(d.card=='ic')return arIC(d);d.ar=[['Delivery',d.sD,`${d.dc}% delivered correctly, ${d.e} founded errors`],['Checks',d.sC,`${d.ck}% did both vehicle checks`],['Fleet',d.sF,`${d.nd} new damage, ${d.ft} with a fault, ${d.acc} accident${d.acc==1?'':'s'}`],['MDR',d.sR,`${d.mdr}% of packets correct`],['Hours',d.sH,`${d.h7} hours over 7 on the road`],['Miles',d.sM,`${d.ov}% over planned miles`]];
+ d.low=[...d.ar].sort((a,b)=>a[1]-b[1])[0];d.high=[...d.ar].sort((a,b)=>b[1]-a[1])[0];return d};
+const fin=d=>{d.ov=+((d.am/d.rm-1)*100).toFixed(1);d.mdr=+(d.mk/d.mc*100).toFixed(1);d.sR=cl((d.mdr-95)/5*100);
+ d.dc=+(100-d.e/d.o*100).toFixed(2);d.sD=cl(100-d.e/d.o*10000*4);d.sC=cl((d.ck-75)/25*100);d.sF=cl(100-d.nd*15-d.ft*8-d.acc*10);d.sH=cl(100-d.h7*1.1);d.sM=cl(100-d.ov*3);
+ d.score=Math.round(d.sD*.25+d.sC*.2+d.sF*.2+d.sR*.15+d.sH*.1+d.sM*.1);d.prev=d.score+d.po;return arOf(d)};
+D.forEach((d,i)=>{d.h7=[19,38,40,10,33,41,7,22][i];d.nd=[1,0,2,0,1,0,0,1][i];d.ft=[1,1,1,1,2,0,0,1][i];d.o14=[1,2,4,0,5,0,0,2][i];d.fd=[34,41,12,29,22,38,47,9][i];d.d10=[61,48,97,33,52,29,14,26][i];d.mc=[1240,980,860,910,700,420,380,300][i];d.mk=[1228,962,829,905,681,416,379,290][i];d.po=[-3,2,-2,-1,-12,-1,1,-1][i];fin(d)});
+const TOT=DALL.reduce((a,d)=>a+d.o,0);
+
+// The group: continent > country > region > depot. Countries are real. Outside the UK, every region, depot and figure is an example.
+const CONTS=['Europe','Americas','Asia'];
+const WORLD=[
+ ['United Kingdom','gb','Europe',{'North and Midlands':['Nottingham','York','NCHC'],'East':['Cambridge','Luton'],'South':['Kent','Portsmouth','Exeter']}],
+ ['Germany','de','Europe',{'North Germany':['Hamburg','Hanover'],'South Germany':['Munich','Stuttgart']}],
+ ['France','fr','Europe',{'North France':['Paris','Lille'],'South France':['Lyon','Marseille']}],
+ ['Belgium','be','Europe',{'Flanders':['Antwerp','Ghent'],'Wallonia':['Liege','Charleroi']}],
+ ['Czech Republic','cz','Europe',{'Bohemia':['Prague','Plzen'],'Moravia':['Brno','Ostrava']}],
+ ['Italy','it','Europe',{'North Italy':['Milan','Turin'],'Central and South Italy':['Rome','Naples']}],
+ ['Sweden','se','Europe',{'Svealand':['Stockholm','Uppsala'],'Gotaland':['Gothenburg','Malmo']}],
+ ['Romania','ro','Europe',{'Muntenia':['Bucharest','Ploiesti'],'Transylvania':['Cluj','Brasov']}],
+ ['Austria','at','Europe',{'East Austria':['Vienna','Graz'],'West Austria':['Salzburg','Innsbruck']}],
+ ['Denmark','dk','Europe',{'Zealand':['Copenhagen','Roskilde'],'Jutland':['Aarhus','Aalborg']}],
+ ['Switzerland','ch','Europe',{'German-Speaking Switzerland':['Zurich','Basel'],'Romandy':['Geneva','Lausanne']}],
+ ['United States','us','Americas',{'US East':['Newark','Atlanta'],'US West':['Dallas','Phoenix']}],
+ ['Mexico','mx','Americas',{'Central Mexico':['Mexico City','Puebla'],'North Mexico':['Monterrey','Guadalajara']}],
+ ['Honduras','hn','Americas',{'Central Honduras':['Tegucigalpa','Comayagua'],'North Honduras':['San Pedro Sula','La Ceiba']}],
+ ['Thailand','th','Asia',{'Central Thailand':['Bangkok','Ayutthaya'],'North Thailand':['Chiang Mai','Chiang Rai']}]];
+const UK='United Kingdom',CTRY={},RGN={},DEPC={},DEPR={};
+WORLD.forEach(([n,code,cont,regs])=>{CTRY[n]={n,code,cont,regs:Object.keys(regs)};Object.entries(regs).forEach(([r,ds])=>{RGN[r]={c:n,deps:ds};ds.forEach(x=>{DEPC[x]=n;DEPR[x]=r})})});
+// A steady pseudo-random number from a name, so the example figures never change between visits.
+const rng=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+const XD=[];WORLD.filter(w=>w[0]!=UK).forEach(([c,code,cont,regs])=>Object.values(regs).flat().forEach(n=>{const r=rng(n+c),R=(a,b)=>a+r()*(b-a),I=(a,b)=>Math.round(R(a,b)),cb=rng('country'+c)()*2-1;
+ const o=Math.round(R(1500,9000)/10)*10,rm=Math.round(o*R(3.6,5.2)/100)*100,mc=I(300,1300);
+ XD.push(fin({n,o,ot:+R(93,98.5).toFixed(1),f:Math.round(o*R(.005,.011)),e:Math.round(o/10000*R(1,11)*(1-cb*.6)),ck:+Math.min(99.4,R(88,99)+cb*4).toFixed(1),fl:I(5,24),rm,am:Math.round(rm*R(1.03,1.15)/100)*100,acc:[0,0,0,1,1,2][I(0,5)],
+  h7:Math.max(2,Math.round(R(5,36)-cb*9)),nd:[0,0,0,1,1,2][I(0,5)],ft:[0,0,1,1,2][I(0,4)],o14:I(0,4)+(cb<-.3?1:0),fd:I(10,48),d10:I(14,95),mc,mk:Math.round(mc*Math.min(.999,R(.974,.999)+cb*.006)),po:I(-4,3),ex:1}))}));
+DALL.push(...XD);initCards();
+// A continent or a country, added up from its depots, with the same fields as a depot so every table can show either.
+const wsum=(ds,k)=>ds.reduce((a,d)=>a+d[k]*d.o,0)/ds.reduce((a,d)=>a+d.o,0);
+const grp=(n,kind,ds)=>{const g={n,kind,k:ds.length,grp:1};['o','f','e','acc','nd','ft','o14','d10','h7','mc','mk','rm','am','fl'].forEach(k=>g[k]=ds.reduce((a,d)=>a+d[k],0));
+ ['ck','ot'].forEach(k=>g[k]=+wsum(ds,k).toFixed(1));g.fd=Math.round(wsum(ds,'fd'));g.ov=+((g.am/g.rm-1)*100).toFixed(1);g.mdr=+(g.mk/g.mc*100).toFixed(1);g.dc=+(100-g.e/g.o*100).toFixed(2);
+ ['sD','sC','sF','sR','sH','sM','score','prev'].forEach(k=>g[k]=Math.round(wsum(ds,k)));grpX(g,ds);return arOf(g)};
+const cgrp=c=>grp(c,'country',DALL.filter(d=>DEPC[d.n]==c)),tgrp=t=>grp(t,'continent',DALL.filter(d=>CTRY[DEPC[d.n]].cont==t));
+const FL={de:'<rect width="21" height="4.67" fill="#000"/><rect y="4.67" width="21" height="4.67" fill="#D00"/><rect y="9.33" width="21" height="4.67" fill="#FFCE00"/>',
+ fr:'<rect width="7" height="14" fill="#0055A4"/><rect x="7" width="7" height="14" fill="#fff"/><rect x="14" width="7" height="14" fill="#EF4135"/>',
+ be:'<rect width="7" height="14" fill="#000"/><rect x="7" width="7" height="14" fill="#FAE042"/><rect x="14" width="7" height="14" fill="#ED2939"/>',
+ it:'<rect width="7" height="14" fill="#009246"/><rect x="7" width="7" height="14" fill="#fff"/><rect x="14" width="7" height="14" fill="#CE2B37"/>',
+ ro:'<rect width="7" height="14" fill="#002B7F"/><rect x="7" width="7" height="14" fill="#FCD116"/><rect x="14" width="7" height="14" fill="#CE1126"/>',
+ mx:'<rect width="7" height="14" fill="#006847"/><rect x="7" width="7" height="14" fill="#fff"/><rect x="14" width="7" height="14" fill="#CE1126"/><circle cx="10.5" cy="7" r="1.5" fill="#8C6239"/>',
+ at:'<rect width="21" height="14" fill="#ED2939"/><rect y="4.67" width="21" height="4.67" fill="#fff"/>',
+ th:'<rect width="21" height="14" fill="#A51931"/><rect y="2.33" width="21" height="9.33" fill="#F4F5F8"/><rect y="4.67" width="21" height="4.67" fill="#2D2A4A"/>',
+ se:'<rect width="21" height="14" fill="#006AA7"/><rect x="6" width="3" height="14" fill="#FECC00"/><rect y="5.5" width="21" height="3" fill="#FECC00"/>',
+ dk:'<rect width="21" height="14" fill="#C8102E"/><rect x="6" width="2.5" height="14" fill="#fff"/><rect y="5.75" width="21" height="2.5" fill="#fff"/>',
+ ch:'<rect width="21" height="14" fill="#DA291C"/><rect x="9.25" y="3" width="2.5" height="8" fill="#fff"/><rect x="6.5" y="5.75" width="8" height="2.5" fill="#fff"/>',
+ cz:'<rect width="21" height="7" fill="#fff"/><rect y="7" width="21" height="7" fill="#D7141A"/><path d="M0 0 10.5 7 0 14z" fill="#11457E"/>',
+ hn:'<rect width="21" height="14" fill="#00BCE4"/><rect y="4.67" width="21" height="4.67" fill="#fff"/><g fill="#00BCE4"><circle cx="10.5" cy="7" r=".7"/><circle cx="8" cy="5.9" r=".7"/><circle cx="13" cy="5.9" r=".7"/><circle cx="8" cy="8.1" r=".7"/><circle cx="13" cy="8.1" r=".7"/></g>',
+ us:'<rect width="21" height="14" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="21" height="1.08"/><rect y="3.23" width="21" height="1.08"/><rect y="5.38" width="21" height="1.08"/><rect y="7.54" width="21" height="1.08"/><rect y="9.69" width="21" height="1.08"/><rect y="11.85" width="21" height="1.08"/></g><rect width="9" height="7.54" fill="#3C3B6E"/>',
+ gb:'<rect width="21" height="14" fill="#012169"/><path d="M0 0 21 14M21 0 0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0 21 14M21 0 0 14" stroke="#C8102E" stroke-width="1"/><path d="M10.5 0v14M0 7h21" stroke="#fff" stroke-width="4.4"/><path d="M10.5 0v14M0 7h21" stroke="#C8102E" stroke-width="2.4"/>'};
+const flag=c=>`<svg class="fg" viewBox="0 0 21 14" role="img" aria-label="${c}">${FL[CTRY[c].code]}</svg>`;
+const sum=k=>D.reduce((a,d)=>a+d[k],0),rag=v=>v>=80?'g':v>=65?'a':'r',sc=v=>chip(v,rag(v));
+D=DALL;const RKALL=[...DALL].sort((a,b)=>b.score-a.score);let RK=RKALL;
+// What the dashboard is showing: all UK, one region, or one depot. Regions are examples until set.
+const SC={t:'global',n:''};
+const inS=n=>D.some(d=>d.n==n),one=()=>SC.t=='depot',all=()=>SC.t=='country'&&SC.n==UK&&cardOf(UK)=='emp',grouped=()=>SC.t=='global'||SC.t=='continent';
+const q=n=>all()?n:Math.max(n?1:0,Math.round(n*sum('o')/TOT)),qf=n=>fmt(q(n));
+const wav=k=>(D.reduce((a,d)=>a+d[k]*d.o,0)/sum('o')).toFixed(1);
+const DC=()=>(100-sum('e')/sum('o')*100).toFixed(2)+'%';
+const OT=()=>Math.round(sum('h7')*.886),DMG=()=>Math.round((sum('nd')+sum('o14'))*35/19);
+const pl=(n,w)=>n+' '+w+(n==1?'':'s');
+const scl=()=>SC.t=='global'?'Global':SC.n;
+// The rows a table shows: countries when looking at the whole group or a continent, depots below that.
+const U=()=>SC.t=='global'?WORLD.map(w=>cgrp(w[0])):SC.t=='continent'?WORLD.filter(w=>w[2]==SC.n).map(w=>cgrp(w[0])):D;
+const UW=()=>grouped()?'Country':'Depot';
+const pk=d=>d.k||1;
+const resolve=n=>!n||n=='Global'?['global','']:CONTS.includes(n)?['continent',n]:CTRY[n]?['country',n]:RGN[n]?['region',n]:['depot',n];
+// The path from the whole group down to what is showing now.
+const path=()=>{const p=[['global','Global']];if(SC.t=='global')return p;const c=SC.t=='continent'?null:SC.t=='country'?SC.n:SC.t=='region'?RGN[SC.n].c:DEPC[SC.n];
+ p.push(['continent',c?CTRY[c].cont:SC.n]);if(c)p.push(['country',c]);if(SC.t=='region')p.push(['region',SC.n]);if(SC.t=='depot'){p.push(['region',DEPR[SC.n]]);p.push(['depot',SC.n])}return p};
+const exHere=()=>{const p=path();return p[2]&&p[2][1]!=UK};
+const crk=d=>{const l=RKALL.filter(x=>DEPC[x.n]==DEPC[d.n]);return `${l.indexOf(d)+1} of ${l.length}`};
+function applyScope(t,n){SC.t=t;SC.n=n;D=t=='global'?DALL:t=='continent'?DALL.filter(d=>CTRY[DEPC[d.n]].cont==n):t=='country'?DALL.filter(d=>DEPC[d.n]==n):t=='region'?DALL.filter(d=>RGN[n].deps.includes(d.n)):DALL.filter(d=>d.n==n);RK=[...D].sort((a,b)=>b.score-a.score);
+ if(!inS(MS.dep))MS.dep=RK[0].n;if(!inS(LBS.dep))LBS.dep=RK[0].n;LBS.lvl=t=='depot'?'depot':LBS.lvl=='depot'&&D.length>10?'company':LBS.lvl}
+function setScope(t,n){applyScope(t,n);go()}
+function drill(n){setScope(...resolve(n))}
+const lc=a=>a=='MDR'?'MDR':a.toLowerCase();
+const mv=d=>d.score==d.prev?'<span class="h" style="margin:0">=</span>':d.score>=d.prev?`<span class="up">&#9650; ${d.score-d.prev}</span>`:`<span class="dn">&#9660; ${d.prev-d.score}</span>`;
+const R=[['Driver A','Exeter',19,1.31,21,34,62,'r',78,47.5,22.4,3,'Late to first drop on 9 days, 3 founded errors'],['Driver B','York',17,1.24,35,22,41,'r',82,44.0,18.1,2,'Missed check-out on 6 days'],['Driver C','Portsmouth',20,1.18,40,19,28,'a',71,46.0,14.9,2,'46 paid hours two weeks running'],['Driver D','Luton',21,1.22,52,27,12,'a',95,45.5,9.2,1,'Route runs long every day, plan problem'],['Driver E','Kent',22,1.02,86,9,0,'g',100,41.0,3.1,0,''],['Driver F','Nottingham',20,0.97,90,7,0,'g',100,40.5,2.4,0,''],['Driver G','Cambridge',18,1.04,78,11,5,'g',94,42.0,4.8,0,''],['Driver H','NCHC',19,0.99,84,6,0,'g',100,39.5,1.9,0,'']];
+
+WORLD.filter(w=>w[0]!=UK).forEach((w,i)=>{const d=Object.values(w[3])[0][0],r=rng('ppl'+d),I=(a,b)=>Math.round(a+r()*(b-a));R.push(['Driver '+w[1].toUpperCase()+'1',d,I(17,22),+(1.12+r()*.2).toFixed(2),I(18,55),I(12,34),I(8,58),i%2?'r':'a',I(72,96),+(41+r()*6).toFixed(1),+(6+r()*15).toFixed(1),I(0,3),['Late to first drop on 7 days','Missed check-out on 5 days','46 paid hours two weeks running','Route runs long every day'][i%4]])});
+// Driver leaderboards (asked for 24 Nov). Example data only. Allowances are examples the depot sets.
+const AL={load:30,after:15};
+// name, depot, founded errors, at-fault accidents, poor POD per 100 drops, load min a day, after-route min a day, miles a day, drops an hour, pieces an hour, places moved
+const LW=[['Driver A','Exeter',2,0,3,48,28,92,9.1,21,-4],['Driver B','York',1,0,2,41,35,104,8.4,19,-2],['Driver C','Portsmouth',0,1,1,36,18,88,9.6,23,-6],['Driver D','Luton',1,0,1,33,16,97,10.2,24,1],['Driver E','Kent',0,0,1,27,12,85,11.4,27,2],['Driver F','Nottingham',0,0,0,24,10,79,12.1,29,1],['Driver G','Cambridge',0,0,1,31,14,112,8.9,20,0],['Driver H','NCHC',0,0,0,29,17,64,10.8,26,3],['Driver I','Nottingham',0,0,2,33,15,82,11.0,25,-1],['Driver J','Nottingham',1,0,1,30,14,76,10.4,24,-3],['Driver K','Exeter',1,0,2,38,20,95,9.4,22,0],['Driver L','Kent',0,0,1,34,19,90,10.9,25,2],['Driver M','Luton',0,0,1,29,13,99,10.6,24,4],['Driver N','Portsmouth',1,0,3,44,22,86,9.0,21,-2],['Driver O','Exeter',2,0,1,35,16,91,9.8,23,-1],['Driver P','York',0,0,1,30,15,101,9.9,22,1],['Driver Q','Nottingham',0,0,0,26,12,81,11.8,28,5]];
+XD.forEach((d,i)=>{const r=rng('drv'+d.n),I=(a,b)=>Math.round(a+r()*(b-a));LW.push(['Driver '+CTRY[DEPC[d.n]].code.toUpperCase()+(CTRY[DEPC[d.n]].regs.flatMap(x=>RGN[x].deps).indexOf(d.n)+1),d.n,[0,0,0,1,1,2][I(0,5)],I(0,9)>8?1:0,I(0,3),I(22,46),I(9,30),I(60,115),+(8+r()*4.2).toFixed(1),I(19,29),I(-5,5)])});
+const LM=LW.map((r,i)=>[r[0],r[1],r[2]*3+(i%3==0?1:0),r[3]+(r[0]=='Driver N'?1:0),r[4],r[5]+(i%2?1:-1),r[6]+(i%4?0:2),r[7],r[8],r[9],[-2,1,-3,0,1,2,0,1,-1,-2,1,0,3,-4,0,1,2][i%17]]);
+const MOV={};LW.forEach((r,i)=>MOV[r[0]]=[14,11,9,6,3,2,5,2,4,7,10,5,3,12,8,6,1][i%17]);const ZH={'Driver P':1,'Driver J':1};
+const LBS={lvl:'company',per:'week',dep:'Nottingham'};
+const ded=(r,per)=>{const w=per=='month'?4:1;return {err:8*r[2]/w,acc:15*r[3],pod:2*r[4],load:.5*Math.max(0,r[5]-AL.load),after:.5*Math.max(0,r[6]-AL.after)}};
+const lbScore=(r,per)=>{const d=ded(r,per);return Math.max(0,Math.round(100-d.err-d.acc-d.pod-d.load-d.after))};
+const lbList=per=>(per=='month'?LM:LW).filter(r=>inS(r[1])).map(r=>({r,s:lbScore(r,per),d:ded(r,per)})).sort((a,b)=>b.s-a.s||b.r[8]-a.r[8]);
+const LOST={err:'Founded errors',acc:'At-fault accidents',pod:'Poor proof of delivery',load:'Van load time',after:'Time in the depot after the route'};
+const lostMost=xs=>{const t={err:0,acc:0,pod:0,load:0,after:0};xs.forEach(x=>Object.keys(t).forEach(k=>t[k]+=x.d[k]));return Object.entries(t).sort((a,b)=>b[1]-a[1])};
+const mvp=m=>m>0?`<span class="up">&#9650; ${m}</span>`:m<0?`<span class="dn">&#9660; ${-m}</span>`:'<span class="h" style="margin:0">=</span>';
+const minc=(v,al)=>v>al+10?chip(v+' min','r'):v>al?chip(v+' min','a'):v+' min';
+const setLB=(k,v)=>{LBS[k]=v;document.getElementById('main').innerHTML=P.leaders[2]()};
+const seg=(k,opts)=>`<span class="seg">${opts.map(([v,t])=>`<a class="${LBS[k]==v?'on':''}" onclick="setLB('${k}','${v}')">${t}</a>`).join('')}</span>`;
+const lbRow=(x,i,showDep)=>{const r=x.r;return `<tr><td><span class="rk ${rag(x.s)}">${i+1}</span></td><td><a class="dl" onclick="openLB('${r[0]}')">${r[0]}</a>${showDep?`<small>${r[1]}${grouped()?', '+DEPC[r[1]]:''}${ZH[r[0]]?', zero-hour':''}</small>`:ZH[r[0]]?'<small>zero-hour</small>':''}</td><td class="num">${sc(x.s)}</td><td class="num">${mvp(r[10])}</td><td class="num">${minc(r[5],AL.load)}</td><td class="num">${minc(r[6],AL.after)}</td><td class="num">${r[7]}</td><td class="num">+${MOV[r[0]]}%</td><td class="num">${r[8].toFixed(1)} / ${r[9]}</td><td class="num">${r[2]?chip(r[2],'r'):0}</td><td class="num">${r[3]?chip(r[3],'r'):0}</td><td class="num">${r[4]>2?chip(r[4],'a'):r[4]}</td></tr>`};
+const lbHead=`<tr><th>#</th><th>Driver</th><th class="num">Score</th><th class="num">Places</th><th class="num">Load time, a day</th><th class="num">In depot after route</th><th class="num">Miles a day</th><th class="num">Miles over plan</th><th class="num">Drops / pieces an hour</th><th class="num">Errors</th><th class="num">At-fault accidents</th><th class="num">Poor POD per 100</th></tr>`;
+function openLB(n){const per=LBS.per,L=lbList(per),x=L.find(y=>y.r[0]==n),r=x.r,dl2=L.filter(y=>y.r[1]==r[1]);
+ drawer(`<p class="eyebrow">Leaderboard card, ${per=='month'?'this month':'this week'}</p><h1>${r[0]}</h1><p class="sub">${r[1]}, ${DEPC[r[1]]}. Place ${L.indexOf(x)+1} of ${L.length} shown, ${dl2.indexOf(x)+1} of ${dl2.length} at the depot.</p>
+<div class="c"><div class="row"><div><b>Score</b><small>Starts at 100, points come off for each item below</small></div>${sc(x.s)}</div>${rows([['Founded errors','<b>'+r[2]+'</b>',x.d.err?'minus '+Math.round(x.d.err)+' points':'no points lost'],['At-fault accidents','<b>'+r[3]+'</b>',x.d.acc?'minus '+x.d.acc+' points':'no points lost'],['Poor proof of delivery, per 100 drops','<b>'+r[4]+'</b>',x.d.pod?'minus '+x.d.pod+' points':'no points lost'],['Van load time, a day','<b>'+r[5]+' min</b>','allowance '+AL.load+' min'+(x.d.load?', minus '+x.d.load+' points':'')],['In the depot after the route, a day','<b>'+r[6]+' min</b>','allowance '+AL.after+' min'+(x.d.after?', minus '+x.d.after+' points':'')]])}</div>
+<div class="c"><h2>Work Done</h2>${rows([['Miles a day','<b>'+r[7]+'</b>'],['Miles over plan','<b>+'+MOV[r[0]]+'%</b>'],['Drops an hour','<b>'+r[8].toFixed(1)+'</b>'],['Pieces an hour','<b>'+r[9]+'</b>']])}<p class="h" style="margin:10px 0 0">Shown, not scored: these depend on the route as much as the driver.</p></div>`)}
+
+// Damage tracker (asked for 25 Nov). Example rows.
+const DT=[['Forklift 2, mast chain','Portsmouth','depot equipment','P0',4,9,'Was due 18 Nov','"Engineer booked", 17 Nov','Overdue, escalated','r'],['Van P3, brake warning light','Portsmouth','van','P0',2,2,'Was due 25 Nov','','Overdue, escalated','r'],['Van E2, nearside mirror broken','Exeter','van','P1',3,11,'Was due 21 Nov','"Part on order", 19 Nov','Overdue, escalated','r'],['Van K2, reverse light out','Kent','van','P1',1,4,'Fri 27 Nov','"Booked in for Friday", 23 Nov','On track','g'],['Van L1, rear door dent','Luton','van','P2',2,16,'Wed 9 Dec','"Bodyshop in December", 12 Nov','On track','g'],['Pallet truck 1, wheel worn','Luton','depot equipment','P2',1,3,'Wed 23 Dec','','Comment needed','a']];
+
+WORLD.filter(w=>w[0]!=UK).forEach((w,i)=>{const d=Object.values(w[3])[i%2][0],r=rng('dmg'+d),I=(a,b)=>Math.round(a+r()*(b-a)),T=[['brake warning light','van','P0',2,3,'Was due 24 Nov','','Overdue, escalated','r'],['nearside mirror broken','van','P1',3,9,'Was due 22 Nov','"Part on order", 20 Nov','Overdue, escalated','r'],['rear door dent','van','P2',1,12,'Mon 14 Dec','"Bodyshop booked", 16 Nov','On track','g'],['tail light cracked','van','P1',1,2,'Mon 30 Nov','','Comment needed','a'],['sliding door will not lock','van','P1',2,5,'Fri 27 Nov','"Booked in for Friday", 23 Nov','On track','g'],['pallet truck brake','depot equipment','P0',3,1,'Thu 26 Nov','"Taken out of use", 25 Nov','On track','g'],['windscreen chip','van','P2',1,7,'Fri 18 Dec','','Comment needed','a']][i%7].slice();T[3]=Math.max(1,T[3]+I(-1,1));T[4]=Math.max(1,T[4]+I(-1,4));DT.push([(T[1]=='van'?'Van '+w[1].toUpperCase()+(i%3+1):'Depot')+', '+T[0],d,...T.slice(1)])});
+const DTS=()=>{const o={'Overdue, escalated':0,'Comment needed':1,'On track':2},l=DT.filter(r=>inS(r[1]));return grouped()?l.sort((a,b)=>o[a[8]]-o[b[8]]||b[5]-a[5]).slice(0,10):l};
+// Mileage per van per depot per day (asked for 25 Nov). Example data.
+const MS={dep:'Nottingham'};
+const mday=(i,j)=>58+((i*37+j*23+i*j*7)%64);
+const mvans=n=>{const d=DALL.find(x=>x.n==n),k=Math.min(8,Math.max(4,Math.round(d.rm/5000)));return Array.from({length:k},(_,i)=>({v:n.slice(0,2).toUpperCase()+' van '+(i+1),days:[0,1,2,3,4].map(j=>mday(i+n.length,j))}))};
+const setMS=v=>{MS.dep=v;document.getElementById('main').innerHTML=P.miles[2]()};
+const ytd=d=>Math.round(d.am*11.6);
+// Scheduled reports (asked for 25 Nov). Example rows.
+const RP=[['Head office damage summary','Every open damage, level, days open, manager comments','All depots','Weekly, Monday 07:00','Head office','Mon 30 Nov'],['Miles per van','Total miles per van per day, as an Excel file','All depots','Monthly, 1st','Fleet and finance','Tue 1 Dec'],['Driver leaderboards','Top 10 per depot and the company top 10','Each depot gets its own','Weekly and monthly','Depot managers','Mon 30 Nov'],['Depot scorecard','Score, rank and what moved','All depots','Weekly, Monday 07:00','Operations Director','Mon 30 Nov']];
+
+// This Week for one region or one depot: written from that scope's own figures.
+function weekScoped(it){const o=one(),d=RK[0],cap=t=>t[0].toUpperCase()+t.slice(1),pg={Delivery:['deliveries','Deliveries'],Checks:['fleet','Fleet and Sites'],Fleet:['fleet','Fleet and Sites'],Hours:['people','People'],Miles:['miles','Mileage'],MDR:['fleet','Fleet and Sites']},cls=v=>v>=80?'g':v>=65?'a':'r',rk=x=>crk(x);
+ const L=lbList('week'),worst=RK[RK.length-1],we=[...D].sort((a,b)=>b.e-a.e)[0],cel=[];
+ const h=o?(d.score>=80?`${d.n} scores ${d.score} of 100 and ranks ${rk(d)} in ${DEPC[d.n]}. Strongest on ${lc(d.high[0])}, with ${lc(d.low[0])} the area to watch.`:`${d.n} scores ${d.score} of 100 and ranks ${rk(d)} in ${DEPC[d.n]}. ${d.low[0]} is holding it back.`):`${scl()}: ${DC()} of deliveries were made correctly across ${grouped()?U().length+' countries and ':''}${D.length} depots. ${(grouped()?[...U()].sort((a,b)=>a.score-b.score)[0]:worst).n} needs the most attention.`;
+ const p=o?`<b>${d.ck}% of driver-days did both vehicle checks.</b> <b>${pl(d.e,'founded delivery error')}</b> in four weeks, and <b>${pl(d.o14,'damage report')} open for more than two weeks.</b>`:`<b>${wav('ck')}% of driver-days did both vehicle checks.</b> <b>${pl(sum('e'),'founded delivery error')}</b>${grouped()?'':`, ${we.e} at ${we.n}`}. <b>${pl(sum('o14'),'damage report')} open for more than two weeks.</b>`;
+ const look=(o?[...d.ar].sort((a,b)=>a[1]-b[1]).slice(0,3).map((a,i)=>it(cls(a[1]),i+1,a[0],cap(a[2])+'. This area scores '+a[1]+' of 100.',[a[1]+' of 100'],`href="#${pg[a[0]][0]}"`,pg[a[0]][1])):(grouped()?[...U()].sort((a,b)=>a.score-b.score):[...RK].reverse()).slice(0,3).map((x,i)=>it(cls(x.score),i+1,`${x.n}: held back by ${lc(x.low[0])}`,cap(x.low[2])+`. Score ${x.score}${x.grp?', across '+x.k+' depots':', rank '+rk(x)+' in '+DEPC[x.n]}.`,['score '+x.score],`onclick="drill('${x.n}')"`,x.n))).join('');
+ if(o)[...d.ar].sort((a,b)=>b[1]-a[1]).slice(0,2).forEach(a=>cel.push([a[0]+(a[1]>=80?': a strong area':': the best of the six'),cap(a[2])+'.',[a[1]+' of 100'],`href="#${pg[a[0]][0]}"`,pg[a[0]][1]]));
+ else{const us=grouped()?U():D,b=[...us].sort((x,y)=>y.score-x.score)[0],imp=[...us].sort((x,y)=>(y.score-y.prev)-(x.score-x.prev))[0];cel.push([`${b.n}: best ${SC.t=='global'?'in the group':'in '+scl()}`,`Score ${b.score}, strongest on ${lc(b.high[0])}. ${cap(b.high[2])}.`,['score '+b.score],`onclick="drill('${b.n}')"`,b.n]);if(imp.score>imp.prev)cel.push([`${imp.n}: the biggest improvement`,`Up ${imp.score-imp.prev} points on last week.`,['up '+(imp.score-imp.prev)+' points'],`onclick="drill('${imp.n}')"`,imp.n])}
+ if(L[0])cel.push([`${L[0].r[0]} tops the driver leaderboard`,`Score ${L[0].s} this week${o?'':', at '+L[0].r[1]}.`,['score '+L[0].s],'href="#leaders"','Leaderboards']);
+ return {h,p,look,cel:cel.map((c,i)=>it('g',i+1,...c)).join('')}}
+
+const CMALL=[['Exeter','Founded','r','Wrong door number','Photo shows number 14, order is for 41','Agree','g'],['York','Founded','r',"Left at a neighbour's",'Delivered 60 m from the address, note says next door','Agree','g'],['Portsmouth','Unfounded','g','None','Photo and position match the address','Agree','g'],['Luton','Founded','r','Early delivery','Delivered 06:31, before 06:45','Not sure','a'],['Kent',"Not the depot's",'n','None','Postcode was wrong when the order arrived','Agree','g'],['Nottingham','Founded','r','Wrong street','Delivered on the next street, same house number','Agree','g']];const CM=()=>CMALL.filter(r=>inS(r[0]));
+// Global and continent views: compare continents and countries at a glance, then click into one.
+const contCards=()=>`<div class="cont">${CONTS.map(t=>{const g=tgrp(t),cs=WORLD.filter(w=>w[2]==t);return `<a class="c" onclick="setScope('continent','${t}')"><p class="eyebrow" style="margin:0">Continent</p><h2 style="font-size:20px">${t}</h2><div class="fgs">${cs.map(w=>flag(w[0])).join('')}</div><div class="dscore" style="margin:0 0 12px">${sc(g.score)}<b>${pl(cs.length,'country').replace('countrys','countries')}, ${g.k} depots</b><span>${mv(g)}</span></div>${rows([['Orders','<b>'+fmt(g.o)+'</b>'],['Delivered correctly','<b>'+g.dc.toFixed(2)+'%</b>'],['Both vehicle checks',pc(g.ck)],['Vehicle damage, new or open over 14 days','<b>'+(g.nd+g.o14)+'</b>'],['Accidents','<b>'+g.acc+'</b>']])}</a>`}).join('')}</div>`;
+const rankCard=()=>{const us=[...U()].sort((a,b)=>b.score-a.score);return `<div class="c">${src('mx')}<h2>Countries, Ranked</h2><p class="h">Score out of 100, from each country's depots. Click a country to open it.</p>
+${us.map((d,i)=>`<a class="drow" onclick="drill('${d.n}')"><span class="rk ${rag(d.score)}">${i+1}</span><div><b>${flag(d.n)}${d.n}</b><small>${d.k} depots, ${d.card=='ic'?'contractor scorecard, ':''}${d.score>=80?'strongest on '+lc(d.high[0]):'held back by '+lc(d.low[0])}</small></div><span class="mv">${mv(d)}</span>${sc(d.score)}</a>`).join('')}</div>`};
+const groupGrid0=()=>{const us=[...U()].sort((a,b)=>b.score-a.score),per=(v,d,r,a)=>{const x=v/d.k;return x>r?'r':x>a?'a':'g'};return `<div class="c" style="margin-top:16px">${src('mx')}<h2>Where Each Country's Problem Is</h2><p class="h">Errors, vehicle damage, accidents and MDR are shown apart, because a country can be strong on one and weak on another. Colours compare countries by their number of depots. Good and bad levels are examples. Click a country to see its depots.</p>
+<table><tr><th>Country</th><th class="num">Depots</th><th class="num">Delivery errors</th><th class="num">Vehicle damage, new or open over 14 days</th><th class="num">Accidents</th><th class="num">Both checks</th><th class="num">MDR accuracy</th><th class="num">Hours over 7</th><th class="num">Miles over plan</th></tr>${us.map(d=>{const dm=d.nd+d.o14;return `<tr><td>${dl(d.n)}</td><td class="num">${d.k}</td><td class="num">${chip(d.e,per(d.e,d,6,3))}</td><td class="num">${chip(dm,per(dm,d,4,1.5))}</td><td class="num">${chip(d.acc,per(d.acc,d,1,.4))}</td><td class="num">${pc(d.ck)}</td><td class="num">${pc(d.mdr,99,97)}</td><td class="num">${chip(d.h7+' h',per(d.h7,d,35,20))}</td><td class="num">${chip('+'+d.ov+'%',d.ov<8?'g':d.ov<12?'a':'r')}</td></tr>`}).join('')}</table></div>`};
+
+const P={
+week:['sparkles','This Week',()=>{
+ const it=(cls,n,h,p,ev,act,t)=>`<div class="item"><span class="rk ${cls}">${n}</span><div><h3>${h}</h3><p>${p}</p><div class="ev">${ev.map(e=>chip(e,'n')).join('')}</div></div><a class="lnk2" ${act}>${t} ${ico('arrow-up-right')}</a></div>`;
+ const W=all()?{h:`${DC()} of deliveries were made correctly. The cost is in damage, overtime, and delivery errors at two depots.`,p:`<b>94% of driver-days did both vehicle checks</b>, up from a usual 86%. <b>Exeter and York produced 18 of your 39 founded delivery errors.</b> <b>14 damage reports have been open for more than two weeks.</b>`,look:`${it('r',1,'Damage left open','14 damage reports have been open for more than 14 days, 9 of them at Portsmouth and Exeter. Two are at the top safety level and past their fix-by date. With 4 accidents this month, this is your biggest avoidable cost.',['14 open over 14 days','2 safety items overdue','4 accidents'],'href="#fleet"','Fleet and Sites')}
+${it('r',2,'Nine drivers into time and a half','186 hours over contract in four weeks, 17 of them at time and a half. Three more drivers are within two hours of 45 with a day to work, and moving one route each keeps them under.',['186 h over 40','17 h at time and a half'],'href="#people"','People')}
+${it('a',3,'Exeter and York: delivery errors','Your complaints agent checked 51 complaints and found 39 of them founded, 18 at Exeter and York. Wrong door number is the most common, and three drivers at Exeter account for 8 of its 11.',['18 of 39 founded','wrong door number'],'href="#deliveries"','Deliveries')}`,cel:`${it('g',1,'Portsmouth: the biggest improvement','Both vehicle checks at 88.4%, up from a usual 79%, and its score is up 12 points. Still red, but moving fastest.',['up 12 points'],`onclick="openDepot('Portsmouth')"`,'Portsmouth')}
+${it('g',2,'Nottingham: no new damage in 9 days','Every van compared with its last check, nothing new found, and both checks at 97.8%.',['97.8% both checks','0 new damage'],`onclick="openDepot('Nottingham')"`,'Nottingham')}
+${it('g',3,'Nottingham holds the top two driver places','Driver F tops the company with no errors and no poor proof, and Driver Q climbed 5 places to second, loading in 26 minutes a day.',['score 100','up 5 places'],'href="#leaders"','Leaderboards')}`}:weekScoped(it);
+ return `${head('This Week','The last four weeks to Sunday 22 November. Written on Monday from every number on this dashboard.')}
+<div class="brief"><div class="by">${ico('sparkles')} Weekly briefing, written by your Finmile agent, Monday 23 Nov, 07:00</div>
+<h2>${W.h}</h2>
+<p>${W.p}</p>
+<div class="ask" style="cursor:pointer" onclick="openChat()"><div>${ico('sparkles')} Ask about your data, for example: who is my best-performing driver?</div><span>Ask</span></div></div>
+<div class="tiles k6">
+${tile('package','Total Orders',fmt(sum('o')),up('3.1%')+' on prior 4 weeks','os','','deliveries')}
+${tile('circle-check','Delivered Correctly',DC(),up('0.03 pts'),'mx','','deliveries')}
+${tile('triangle-alert','Delivery Errors',sum('e'),dng(q(11)+' fewer'),'mx','','deliveries')}
+${tile('clipboard-check','Accidents',sum('acc'),upb('1 more'),'au','','fleet')}
+${tile('timer','Overtime Hours',OT()+' h',dng(q(22)+' h fewer'),'mx','','people')}
+${tile('truck','Vehicle Damage',DMG()+' open',sum('nd')+' new, '+sum('o14')+' open over 14 days','mx','','fleet')}</div>
+${SC.t=='global'?contCards():''}<div class="grid" style="grid-template-columns:1.4fr 1fr">
+<div class="grid">
+<div class="c"><h2>Look at First</h2><p class="h">Ranked by what it is costing you.</p>
+${W.look}</div>
+<div class="c"><h2>Worth Celebrating</h2><p class="h">Say it to the people who did it.</p>
+${W.cel}</div></div>
+${one()?depCard(RK[0]):grouped()?rankCard():`<div class="c">${src('mx')}<h2>Depots, Ranked</h2><p class="h">Score out of 100. Click a depot to open it.</p>
+${RK.map((d,i)=>`<a class="drow" onclick="openDepot('${d.n}')"><span class="rk ${rag(d.score)}">${i+1}</span><div><b>${d.n}</b><small>${d.score>=80?'Strongest on '+lc(d.high[0]):'Held back by '+lc(d.low[0])}</small></div><span class="mv">${mv(d)}</span>${sc(d.score)}</a>`).join('')}</div>`}</div>
+${grouped()?groupGrid():`<div class="c" style="margin-top:16px">${src('mx')}<h2>${one()?'Where the Problem Is':"Where Each Depot's Problem Is"}</h2><p class="h">Errors, vehicle damage, accidents and MDR are shown apart, because a depot can be strong on one and weak on another. Good and bad levels are examples, to set with you. Click any number to see what is behind it.</p>
+<table><tr><th>Depot</th><th class="num">Delivery errors</th><th class="num">Vehicle damage, new or open over 14 days</th><th class="num">Accidents</th><th class="num">Both checks</th><th class="num">MDR accuracy</th><th class="num">Hours over 7</th><th class="num">Miles over plan</th></tr>${RK.map(d=>{const dm=d.nd+d.o14;return `<tr><td>${dl(d.n)}</td><td class="num">${cl2(d.n,'e',chip(d.e,d.e>6?'r':d.e>3?'a':'g'))}</td><td class="num">${cl2(d.n,'dm',chip(dm,dm>4?'r':dm>1?'a':'g'))}</td><td class="num">${cl2(d.n,'acc',chip(d.acc,d.acc>1?'r':d.acc?'a':'g'))}</td><td class="num">${cl2(d.n,'ck',pc(d.ck))}</td><td class="num">${cl2(d.n,'mdr',pc(d.mdr,99,97))}</td><td class="num">${cl2(d.n,'h7',chip(d.h7+' h',d.h7>35?'r':d.h7>20?'a':'g'))}</td><td class="num">${cl2(d.n,'ov',chip('+'+d.ov+'%',d.ov<8?'g':d.ov<12?'a':'r'))}</td></tr>`}).join('')}</table></div>`}
+<p class="sec">More</p>
+${more('Your Own KPIs','MDR accuracy and depot capacity, entered by you each week',rows([['MDR accuracy','<b>'+(D.reduce((a,d)=>a+d.mk,0)/D.reduce((a,d)=>a+d.mc,0)*100).toFixed(1)+'%</b>','Packets correct out of packets counted. Entered by each depot on Fleet and Sites, and part of the score'],['Depot capacity',chip('To be defined with you','n')],...(all()?[['Gosport','<span class="chip n">Waiting for a feed</span>','Not connected yet. Its numbers join here once they can be sent to us.']]:[])]),'mn')}
+${more('How the Score Works','Six areas, with weights you can change',rows([['Delivery','<b>25%</b>','Deliveries correct out of deliveries made. A failed delivery never counts against a driver or a depot'],['Checks','<b>20%</b>','Both vehicle checks, depot checks'],['Fleet','<b>20%</b>','New damage, faults left open, accidents'],['MDR','<b>15%</b>','Medical Device Regulation: packets correct out of packets counted, entered by each depot'],['Hours','<b>10%</b>','Hours over 7 on the road, time and a half'],['Miles','<b>10%</b>','Miles driven over plan'],['Good and bad levels','<b>To set with you</b>','What counts as green, amber and red in each area is an example until you tell us']]))}
+${more('How This Briefing Is Written','Rules pick what matters, the agent writes it, every sentence carries a figure',rows([['Every sentence carries a figure from a screen, and opens that screen',''],['Rules choose what is notable: below target, moved 5 points or more, or repeated 3 weeks',''],['No figure is ever estimated in the writing. Where the data is thin, it says so','']]))}`}],
+
+deliveries:['package','Deliveries',()=>`${head('Deliveries','Are we delivering, on time, to the right door.')}
+${note(all()?DC()+' of deliveries were made correctly. Wrong door number is the top error for the third week, and Exeter and York carry 18 of the 39 founded errors.':DC()+' of deliveries were made correctly, with '+pl(sum('e'),'founded error')+' in four weeks. Wrong door number is the most common.')}
+<div class="tiles">
+${tile('package','Total Orders',fmt(sum('o')),all()?'Essity 36,950, others 3,470, Gosport not connected':'in the last 4 weeks','os')}
+${tile('circle-check','Delivered Correctly',DC(),'correct out of deliveries made. A failed delivery is not a miss','mx')}
+${tile('clock','On Time',(all()?'96.7':wav('ot'))+'%',up('0.6 pts')+' on prior 4 weeks','os')}
+${tile('triangle-alert','Delivery Errors',sum('e'),'founded, of '+Math.max(sum('e'),q(51))+' complaints checked','mx','warn')}</div>
+<div class="c">${src('mx')}<h2>By ${UW()}</h2><p class="h">${grouped()?'Countries':'Depots'} that need attention first.</p>
+${split([UW(),'Orders','Delivered correctly','On time','Founded errors','Per 10,000 deliveries'],[...U()].sort((a,b)=>b.e/b.o-a.e/a.o),d=>d.e/pk(d)<5,d=>`<tr><td>${dl(d.n)}</td><td class="num">${fmt(d.o)}</td><td class="num">${chip(d.dc.toFixed(2)+'%',d.e/pk(d)<5?'g':d.e/pk(d)<7?'a':'r')}</td><td class="num">${d.ot}%</td><td class="num">${d.e/pk(d)>5?chip(d.e,'r'):d.e/pk(d)>4?chip(d.e,'a'):d.e}</td><td class="num">${(d.e/d.o*10000).toFixed(1)}</td></tr>`,all()?'4 depots on target':undefined)}</div>
+<p class="sec">More</p>
+${(()=>{const t=spread(sum('e'),[13,9,8,5,3,1]),n=['Wrong door number','Wrong street',"Left at a neighbour's",'Late delivery','Early delivery, before 06:45','Wrong or missing stock'];return more('Errors by Type','Wrong door number leads with '+t[0]+' of '+sum('e'),rows(n.map((x,i)=>[x,bar(t[0]?t[i]/t[0]*100:0)+'<b>'+t[i]+'</b>'])),'au')})()}
+${more("This Week's Complaints",CM().length+' checked by the agent this week',CM().length?`<table><tr><th>Depot</th><th>Finding</th><th>Error type</th><th>Reason</th><th>Your team</th></tr>${CM().map(r=>`<tr><td><b>${r[0]}</b></td><td>${chip(r[1],r[2])}</td><td>${r[3]}</td><td>${r[4]}</td><td>${chip(r[5],r[6])}</td></tr>`).join('')}</table>`:'<p class="h" style="margin:0">No complaints to show here this week.</p>','mx')}
+${more('Address Check',qf(7420)+' addresses checked before planning, '+q(9)+' corrected',rows([['Addresses checked this week','<b>'+qf(7420)+'</b>','Your address agent checks every order before the routes are planned'],['Corrected before the driver set off',chip(q(9),'g')],['Confirmed by your team','<b>'+q(23)+'</b>'],['Waiting for a quick look from your team',chip(q(19),'a')]]),'au')}
+${more('Proof of Delivery and Failed Deliveries','Proof at 98.8%. '+sum('f')+' failed, shown for information only',rows([['Failed deliveries never count against a driver or a depot',chip('Your rule','n'),'A customer who is out, or cannot unlock the door, is not the driver\'s miss. They are treated as on time'],['Proof of delivery good','<b>98.8%</b>'],['Failed deliveries','<b>'+sum('f')+'</b>'],...['No access','Customer not in','Refused','Other'].map((x,i)=>[x,'<b>'+spread(sum('f'),[104,81,38,36])[i]+'</b>'])]),'os')}
+${more('Live Today',q(61)+' routes out, '+qf(1104)+' of '+qf(1912)+' jobs done',rows([['Routes out','<b>'+q(61)+' of '+q(64)+'</b>'],['Jobs done','<b>'+qf(1104)+' of '+qf(1912)+'</b>'],['On time so far','<b>96.1%</b>'],['Routes running more than an hour late',chip(all()?4:q(4)>1?q(4):0,'a')],['Watch every route as it runs',`<a class="lnk2">Open in Finmile OS ${ico('arrow-up-right')}</a>`]]),'os')}`],
+
+people:['users','People',()=>`${head('People','The hours, and the drivers who need a word or a well done.')}
+${note(all()?'nine drivers went into time and a half. Three more are within two hours of 45 with a day to work, and moving one route each keeps them under.':pl(q(9),'driver')+' went into time and a half, with '+sum('h7')+' hours over 7 on the road a week.')}
+<div class="tiles">
+${tile('timer','Overtime Hours',OT()+' h','over 40 a week, paid at standard rate to 45','mx')}
+${tile('clock','At Time and a Half',q(17)+' h','over 45 a week, '+pl(q(9),'driver'),'mx','bad')}
+${tile('users','Agency Days',q(148),'12% of driver days','mn')}
+${tile('triangle-alert','Need a Conversation',q(12),'drivers with the same issue three weeks running','mx','warn')}</div>
+<div class="c">${src('mx')}<h2>Drivers to Talk To</h2><p class="h">Pace is real time on the road for each planned hour. 1.00 means exactly to plan. Click a driver for the detail.</p>
+${split(['Driver','Pace','First drop on time','Stopped beyond the break','Both checks','Paid hours, 7 days','Founded errors, 3 months'],(l=>grouped()?l.sort((a,b)=>b[3]-a[3]).slice(0,12):l)(R.filter(r=>inS(r[1]))),r=>r[7]=='g',r=>`<tr><td><a class="dl" onclick="openDriver(${R.indexOf(r)})">${r[0]}</a><small>${r[1]}${r[12]?', '+r[12].toLowerCase():''}</small></td><td class="num">${chip(r[3].toFixed(2),r[3]>1.2?'r':r[3]>1.1?'a':'g')}</td><td class="num">${r[4]}%</td><td class="num">${r[6]>30?chip(r[6]+' min','r'):r[6]>10?chip(r[6]+' min','a'):r[6]+' min'}</td><td class="num">${pc(r[8])}</td><td class="num">${r[9]>45?chip(r[9].toFixed(1),'r'):r[9]>40?chip(r[9].toFixed(1),'a'):r[9].toFixed(1)}</td><td class="num">${r[11]>1?chip(r[11],'r'):r[11]}</td></tr>`,q(130)+' drivers on track')}</div>
+<p class="sec">More</p>
+${more('Driver Leaderboards','Every driver ranked, by depot and across the company, weekly and monthly',`<a class="lnk2" href="#leaders">Open the leaderboards ${ico('arrow-up-right')}</a>`,'mx')}
+${(()=>{const G=[['Driver F','Nottingham','20 routes at pace 0.97, first drop on time 90%, no errors in 12 months'],['Driver H','NCHC','Every check done, 39.5 paid hours, 1.9% over planned miles'],['Driver E','Kent','22 routes, no stops beyond the break, no errors']].filter(r=>inS(r[1]));return more('Doing It Right',G.length?pl(G.length,'driver')+' on plan, on time, every check done':'Nobody stands out this week',G.length?rows(G.map(r=>[r[0]+', '+r[1],chip('Well done','g'),r[2]])):'<p class="h" style="margin:0">Nobody here met all three this week.</p>','mx')})()}
+${more('First Drop and Time on the Road, by '+UW(),all()?'27% of first drops on time, Luton routes run 110 minutes over plan':'First drop on time, long drops and long days',`<table><tr><th>${UW()}</th><th class="num">First drop on time</th><th class="num">Drops over 10 minutes</th><th class="num">Hours over 7 on the road</th></tr>${U().map(d=>`<tr><td>${dl(d.n)}</td><td class="num">${d.fd}%</td><td class="num">${d.d10}</td><td class="num">${d.h7} h</td></tr>`).join('')}</table>`,'mx')}
+${more('Who Drove','71% employed, 17% contractor, 12% agency',rows([['Employed',bar(71)+'<b>71%</b>'],['Independent contractor',bar(17)+'<b>17%</b>'],['Agency',bar(12)+'<b>12%</b>','Agency drivers share one profile today, so this needs each on their own']]),'mn')}
+${more('Short Rests and Open Shifts',pl(q(4),'short rest')+', '+pl(q(4),'open shift'),rows([['Under 11 hours between shifts',chip(q(4),'r')],['Checked in, no check-out yet',chip(q(4),'a')],['Route not ended after the last drop','<b>'+q(2)+'</b>']]),'mx')}
+${more('Calls That Did Not Get Through',q(61)+' of '+q(214)+' calls to drivers',rows([['Calls to drivers this month','<b>'+q(214)+'</b>'],['Not answered or voicemail','<b>'+q(61)+'</b>'],['Drivers with 2 or more missed',chip(q(9),'a')]]),'au')}
+${more('Staff Incidents','Not collected yet',rows([['A staff incident form can be added the same way as the accident form',chip('To add','n')]]))}`],
+
+fleet:['truck','Fleet and Sites',()=>`${head('Fleet and Sites','The vans, the damage, the checks and the miles.')}
+${note(all()?'14 damage reports have been open for more than two weeks, and Nottingham has had no new damage in 9 days.':pl(sum('o14'),'damage report')+' open for more than two weeks, and '+sum('nd')+' new this week.')}
+<div class="tiles">
+${tile('truck','Vans With a Fault',sum('ft'),'a fault answer on a vehicle check, not yet fixed','mx','warn')}
+${tile('triangle-alert','Damage Left Open',DMG(),sum('o14')+' open over 14 days, '+sum('nd')+' new this week','mx','bad')}
+${tile('clipboard-check','Did Both Checks',all()?'94%':wav('ck')+'%',all()?'of driver-days, target 95%, usual 86%':'of driver-days, target 95%','mx')}
+${tile('gauge','Miles Over Plan','+'+((sum('am')/sum('rm')-1)*100).toFixed(1)+'%','about £'+fmt(Math.round((sum('am')-sum('rm'))*.257))+' of fuel','mx','warn')}</div>
+<div class="c">${src('mx')}<h2>By ${UW()}</h2><p class="h">${grouped()?'Countries':'Depots'} that need attention first.</p>
+${split([UW(),'New damage','Open over 14 days','Accidents','Did both checks','Miles over plan'],[...U()].sort((a,b)=>a.sF+a.sC-b.sF-b.sC),d=>d.ck>=95&&!d.nd&&!d.acc&&d.ov<12,d=>`<tr><td>${dl(d.n)}</td><td class="num">${d.nd?chip(d.nd,d.nd/pk(d)>=1?'r':'a'):0}</td><td class="num">${d.o14/pk(d)>3?chip(d.o14,'r'):d.o14?chip(d.o14,'a'):0}</td><td class="num">${d.acc?chip(d.acc,d.acc/pk(d)>=1?'r':'a'):0}</td><td class="num">${pc(d.ck)}</td><td class="num">${chip('+'+d.ov+'%',d.ov<8?'g':d.ov<12?'a':'r')}</td></tr>`,all()?'3 depots on target':undefined)}</div>
+<div class="c" style="margin-top:16px">${src('au')}<h2>Damage Tracker</h2><p class="h">Every open damage or fault, on vans and on depot equipment. The manager has to comment, and anything past its fix-by date is escalated to head office.</p>
+<table><tr><th>What</th><th>Level</th><th class="num">Times reported</th><th class="num">Days open</th><th>Fix by</th><th>Manager's last comment</th><th>Status</th></tr>${DTS().map(r=>`<tr><td><b>${r[0]}</b><small>${r[1]}, ${r[2]}</small></td><td>${chip(r[3],r[3]=='P0'?'r':r[3]=='P1'?'a':'n')}</td><td class="num">${r[4]>2?chip(r[4],'r'):r[4]}</td><td class="num">${r[5]}</td><td>${r[6]}</td><td>${r[7]?r[7]:chip('No comment yet','a')}</td><td>${chip(r[8],r[9])}</td></tr>`).join('')}</table>
+<p class="h" style="margin:14px 0 0">${DTS().length} of ${DMG()} shown. Levels are examples until yours are set: P0 is a safety risk, fix within 24 hours. P1 within 6 days. P2 within 30 days.</p></div>
+<div class="c" style="margin-top:16px">${src('mn')}<h2>MDR Accuracy</h2><p class="h">Medical Device Regulation. Each depot does one count a week and enters how many packets it counted and how many were correct. The percentage is worked out for you and counts toward the depot's score. Week to Sunday 22 November.</p>
+<table><tr><th>${UW()}</th><th class="num">Packets counted</th><th class="num">Packets correct</th><th class="num">Accuracy</th><th>This week's count</th></tr>${(grouped()?[...U()].sort((a,b)=>b.mdr-a.mdr):RK).map((d,i)=>d.grp?`<tr><td>${dl(d.n)}</td><td class="num">${fmt(d.mc)}</td><td class="num">${fmt(d.mk)}</td><td class="num">${pc(d.mdr,99,97)}</td><td>${d.k} depots</td></tr>`:`<tr><td>${dl(d.n)}</td><td class="num"><input class="mi" id="mc${i}" type="number" value="${d.mc}" oninput="mdrRow(${i})" aria-label="Packets counted, ${d.n}"></td><td class="num"><input class="mi" id="mk${i}" type="number" value="${d.mk}" oninput="mdrRow(${i})" aria-label="Packets correct, ${d.n}"></td><td class="num" id="ma${i}">${pc(d.mdr,99,97)}</td><td>${i%3==2?chip('Not counted yet, last week shown','a'):chip('Counted Fri 20 Nov','g')}</td></tr>`).join('')}</table>
+<p class="h" style="margin:14px 0 0">Type in a box to see the percentage change. Good and bad levels are examples: green from 99%, red below 97%. A depot that has not counted this week keeps last week's figure and is marked, until you confirm how a missed count should score.</p></div>
+<p class="sec">More</p>
+${more('How Damage Is Found',(DMG()-sum('nd'))+' reported by drivers, '+sum('nd')+' found in the photos',rows([['Reported by the driver','<b>'+(DMG()-sum('nd'))+'</b>'],['Found in the photos, not reported','<b>'+sum('nd')+'</b>'],['On depot equipment, from the site checks','<b>'+DT.filter(r=>inS(r[1])&&r[2]!='van').length+'</b>','Forklifts and pallet trucks, counted in the total']]),'mx')}
+${more('Accidents',pl(sum('acc'),'accident form')+' this month',sum('acc')?rows([['Portsmouth','12 Nov','Reversing, rear bumper'],['Portsmouth','9 Nov','Kerb strike, tyre'],['Exeter','6 Nov','Third party, door mirror'],['Luton','3 Nov','Low bridge near miss']].filter(r=>inS(r[0])).concat(D.filter(d=>d.ex&&d.acc).slice(0,6).map((d,i)=>[d.n,['11 Nov','8 Nov','5 Nov','2 Nov'][i%4],['Reversing, rear bumper','Kerb strike, tyre','Third party, door mirror','Gate post, side panel'][i%4]]))):'<p class="h" style="margin:0">No accidents this month.</p>','au')}
+${inS('Nottingham')?more('Site Checks This Week','Warehouse, forklift and pallet truck: 14 of 22 done at Nottingham',`<table><tr><th>Check</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>${[['Warehouse Daily Checksheet','n','f','d','n','d'],['Daily Forklift Inspection, truck 1','d','d','n','d','d'],['Daily Forklift Inspection, truck 2','d','d','n','n','d'],['Daily Forklift Inspection, truck 3','d','n','d','d','d'],['Weekly Pallet Truck Inspection','d','','','','']].map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(x=>`<td>${x=='d'?chip('Done','g'):x=='n'?chip('Not done','a'):x=='f'?chip('Done, 2 faults','r'):''}</td>`).join('')}</tr>`).join('')}</table><p class="h" style="margin:14px 0 0">The other 7 depots show here as their forms go live.</p>`,'au'):more('Site Checks This Week','Not live here yet',rows([['Warehouse, forklift and pallet truck checks',chip('Planned','n'),'They show here once the digital forms go live at this depot. Nottingham is first.']]),'au')}
+${more('Vehicle Checks: Who Missed',q(58)+' driver-days with no check-out, '+q(61)+' of '+q(88)+' did it after we called',rows([['Did it after the agent called','<b>'+q(61)+' of '+q(88)+'</b>'],['No check-in',chip(q(26)+' driver-days','a')],['No check-out',chip(q(58)+' driver-days','a')],['No van recorded on the shift','<b>'+q(35)+'</b>']]),'mx')}
+${more('Miles and Fuel',fmt(sum('am'))+' driven against '+fmt(sum('rm'))+' planned',`<div class="cols"><div>${rows([['Planned miles','<b>'+fmt(sum('rm'))+'</b>'],['Miles driven','<b>'+fmt(sum('am'))+'</b>','Mileage at check-out less mileage at check-in'],['Driver-days far over plan',chip(q(7),'a'),'More than 50% over'],['Counted on','<b>'+qf(523)+' of '+qf(1011)+' driver-days</b>','Those with a usable reading at both checks']])}</div><div>${rows([['Diesel','<b>198.2p a litre</b>','gov.uk weekly average'],['Miles per gallon','<b>35</b>','Assumed, yours to set'],['Cost per mile','<b>25.7p</b>']])}</div></div>`,'mx')}
+${(()=>{const Z=[['Luton','LKP routes','13 of 14 over','493 minutes a day against 383 planned'],['NCHC','A routes','Every route over','478 minutes a day against 380 planned']].filter(r=>inS(r[0]));return more('Routes to Re-Plan',Z.length?pl(Z.length,'zone')+' running long every day':'No zone runs long every day',Z.length?rows(Z.map(r=>[r[0]+', '+r[1],chip(r[2],'a'),r[3]])):'<p class="h" style="margin:0">Nothing to re-plan here.</p>','mx')})()}
+${more('Any Van: Its Last Check','Look up a van and see its last completed check',`<div class="ask" style="margin:0 0 16px;max-width:none"><div style="background:#fff;border-color:var(--border-strong);color:var(--text-muted)">Registration, for example KP26 JWJ</div><span style="background:var(--ink);color:#fff">Find</span></div>${rows([['KP26 JWJ, Nottingham',chip('No faults','g'),'Check-out today 13:33, photos compared with the last check'],['KN75 GLK, Nottingham',chip('1 fault','a'),'Check-in today 05:35, wing mirror damage reported'],['EX24 RTV, Exeter',chip('No check for 3 days','r'),'Last check-out Tuesday 16:10']])}`,'mx')}`],
+
+miles:['gauge','Mileage',()=>{const V=mvans(MS.dep),days=['Mon 16','Tue 17','Wed 18','Thu 19','Fri 20'],tot=V.reduce((a,v)=>a+v.days.reduce((x,y)=>x+y,0),0),Y=[...U()].sort((a,b)=>ytd(b)-ytd(a)),mx=ytd(Y[0]);
+ return `${head('Mileage','Total miles for every van, at every depot, every day. Filter it by date and take it out to Excel.')}
+${note('your vans drove '+fmt(Math.round(sum('am')/4))+' miles last week and '+fmt(Y.reduce((a,d)=>a+ytd(d),0))+' so far this year. The reading is now taken from a photo of the dashboard at each check, so nobody types it in.')}
+<div class="tiles">
+${tile('gauge','Miles Last Week',fmt(Math.round(sum('am')/4)),(all()?'all depots':scl())+', Mon 16 to Fri 20 Nov','mx')}
+${tile('calendar','Miles So Far This Year',fmt(Y.reduce((a,d)=>a+ytd(d),0)),'counted from 1 January','mx')}
+${tile('file-check','Days With a Reading','96%','read from the photo at check-in and check-out','au')}
+${tile('route','Against the Plan','+'+((sum('am')/sum('rm')-1)*100).toFixed(1)+'%','miles driven over miles planned','mx','warn')}</div>
+${grouped()?`<div class="c">${src('mx')}<h2>Miles per Van, per Day</h2><p class="h" style="margin:0">Choose a country or a depot to see every van, day by day, and export it to Excel.</p></div>`:`${one()?'':`<div class="lbbar"><small>Depot</small><span class="seg">${RK.map(d=>`<a class="${MS.dep==d.n?'on':''}" onclick="setMS('${d.n}')">${d.n}</a>`).join('')}</span></div>`}
+<div class="c">${src('mx')}<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap"><div><h2>${MS.dep}: Miles per Van, per Day</h2><p class="h">From the reading at check-in to the reading at check-out.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="f"><small>From</small>16 Nov 2026${ico('calendar')}</div><div class="f"><small>To</small>20 Nov 2026${ico('calendar')}</div><a class="lnk2" style="min-height:37px;background:var(--ink);color:#f8f8f1;border-color:var(--ink)">${ico('download')} Export to Excel</a></div></div>
+<table><tr><th>Van</th>${days.map(d=>`<th class="num">${d}</th>`).join('')}<th class="num">Total</th></tr>${V.map(v=>`<tr><td><b>${v.v}</b></td>${v.days.map(m=>`<td class="num">${m}</td>`).join('')}<td class="num"><b>${v.days.reduce((x,y)=>x+y,0)}</b></td></tr>`).join('')}<tr><td><b>${MS.dep} total</b></td>${[0,1,2,3,4].map(j=>`<td class="num"><b>${V.reduce((a,v)=>a+v.days[j],0)}</b></td>`).join('')}<td class="num"><b>${fmt(tot)}</b></td></tr></table>
+<p class="h" style="margin:14px 0 0">Example vans. The export gives the same table for any dates and any depots, one row per van per day.</p></div>`}
+<div class="c" style="margin-top:16px">${src('mx')}<h2>Miles So Far This Year, by ${UW()}</h2><p class="h">From 1 January to today. Pick any two dates to count between them.</p>
+${Y.map(d=>`<div class="ldbar"><b>${d.grp?flag(d.n):''}${d.n}</b><span class="trk"><i style="width:${ytd(d)/mx*100}%"></i></span><span class="num">${fmt(ytd(d))}</span></div>`).join('')}</div>
+<p class="sec">More</p>
+${more('How the Miles Are Counted','A photo of the dashboard at each check, read automatically',rows([['Start of shift','<b>Photo at check-in</b>','The reading is taken from the picture'],['End of shift','<b>Photo at check-out</b>','Miles for the day is the difference'],['Days with no reading','<b>4%</b>','Shown as a gap, never guessed'],['Before this week','<b>Typed by the driver</b>','Usable on about half the days, so older totals are lower than the truth']]),'au')}
+${more('Miles Against the Plan','Who drove more than the plan, by depot and by driver',`<a class="lnk2" href="#fleet">Open Fleet and Sites ${ico('arrow-up-right')}</a>`,'mx')}`}],
+leaders:['trophy','Leaderboards',()=>{const L=lbList(LBS.per),top=L[0],lm=lostMost(L);
+ const deps=[...new Set(LW.map(r=>r[1]))].filter(inS).map(n=>{const xs=L.filter(x=>x.r[1]==n);return {n,xs,avg:Math.round(xs.reduce((a,x)=>a+x.s,0)/xs.length),lost:lostMost(xs)[0][0]}}).sort((a,b)=>b.avg-a.avg);
+ const per=LBS.per=='month'?'this month':'this week';
+ let body;
+ if(LBS.lvl=='depots')body=`<div class="c">${src('mx')}<h2>${deps.length>15?'Top 15 Depots':'Depots'}, Ranked by Their Drivers</h2><p class="h">The average driver score at each depot, ${per}. Click a depot to see its drivers.</p><table><tr><th>#</th><th>Depot</th><th class="num">Average score</th><th class="num">Drivers ranked</th><th>Top driver</th><th>Most points lost on</th></tr>${deps.slice(0,15).map((d,i)=>`<tr><td><span class="rk ${rag(d.avg)}">${i+1}</span></td><td><a class="dl" onclick="LBS.dep='${d.n}';setLB('lvl','depot')">${d.n}</a>${grouped()?`<small>${DEPC[d.n]}</small>`:''}</td><td class="num">${sc(d.avg)}</td><td class="num">${d.xs.length}</td><td>${d.xs[0].r[0]}</td><td>${LOST[d.lost]}</td></tr>`).join('')}</table></div>`;
+ else if(LBS.lvl=='depot'){const xs=L.filter(x=>x.r[1]==LBS.dep);body=`${one()||deps.length>10?'':'<div class="lbbar"><small>Depot</small><span class="seg">'+deps.map(d=>`<a class="${LBS.dep==d.n?'on':''}" onclick="LBS.dep='${d.n}';setLB('lvl','depot')">${d.n}</a>`).join('')+'</span></div>'}<div class="c">${src('mx')}<h2>${LBS.dep}: Drivers, Ranked</h2><p class="h">What the depot board shows ${per}. Click a driver for their card.</p><table>${lbHead}${xs.map((x,i)=>lbRow(x,i,false)).join('')}<tr><td></td><td colspan="11"><b>Agency drivers</b><small>They share one profile today, so they cannot be ranked one by one. Zero-hour drivers have their own login and are ranked like everyone else.</small></td></tr></table></div>`}
+ else body=`<div class="c">${src('mx')}<h2>${L.length>25?'Top 25 Drivers':'Every Driver, Ranked'}</h2><p class="h">${all()?'The whole company':scl()} ${per}. Example rows: ${Math.min(25,L.length)} of ${q(138)} drivers shown. Click a driver for their card.</p><table>${lbHead}${L.slice(0,25).map((x,i)=>lbRow(x,i,true)).join('')}<tr><td></td><td colspan="11"><b>Agency drivers</b><small>They share one profile today, so they cannot be ranked one by one. Zero-hour drivers have their own login and are ranked like everyone else.</small></td></tr></table></div>`;
+ return `${head('Driver Leaderboards','Who is doing it right, by driver, by depot and across the company. Published to the teams every week and every month.')}
+${note(`${top.r[0]} at ${top.r[1]} tops ${all()?'the company':SC.t=='global'?'the group':SC.n}${LBS.per=='month'?' for the month':''}. Most points were lost on ${LOST[lm[0][0]].toLowerCase()}, then ${LOST[lm[1][0]].toLowerCase()}.`)}
+<div class="lbbar">${one()?'':`<small>Show</small>${seg('lvl',[['company',all()?'Whole company':'All drivers'],['depots','Depots'],...(D.length>10?[]:[['depot','One depot']])])}`}<small style="margin-left:${one()?0:12}px">Period</small>${seg('per',[['week','This week'],['month','This month']])}</div>
+<div class="tiles">
+${tile('users','Drivers Ranked',q(138),'every driver with a shift '+per,'os')}
+${tile('trophy',all()?'Top of the Company':'Top Driver',top.r[0],top.r[1]+', score '+top.s,'mx')}
+${tile('triangle-alert','Most Points Lost On',LOST[lm[0][0]],(all()?'across all drivers ':'across these drivers ')+per,'mx','warn')}
+${tile('calendar','Next Published','Mon 08:00','weekly board to each depot, monthly on the 1st','au')}</div>
+${body}
+<p class="sec">More</p>
+${more('How the Score Works','Every driver starts at 100 and drops down for the things you listed',rows([['Founded error','<b>minus 8</b>','Each error found against the driver. Over a month, averaged per week'],['At-fault accident','<b>minus 15</b>','Each one, from the accident form'],['Poor proof of delivery','<b>minus 2</b>','For each poor photo or POD in 100 drops'],['Van load time over the allowance','<b>minus 1</b>','For every 2 minutes a day over '+AL.load+' minutes, from clock-in to leaving on the route'],['In the depot after the route','<b>minus 1</b>','For every 2 minutes a day over '+AL.after+' minutes, from the last drop back to clock-out'],['Miles over plan','<b>Shown</b>','Not scored for now. There is sometimes a good reason for a different route, so nobody is marked down for it'],['Miles, drops and pieces an hour','<b>Shown</b>','Not scored, because the route sets them as much as the driver. Can be added'],['Weights and allowances','<b>Yours to set</b>','These are a starting point, set with each depot']]),'mx')}
+${more('Van Load Times','Average minutes from clock-in to leaving on the route, by depot',`<p class="h">The red line is the allowance, ${AL.load} minutes.</p>${deps.map(d=>{const v=Math.round(d.xs.reduce((a,x)=>a+x.r[5],0)/d.xs.length);return `<div class="ldbar"><b>${d.n}</b><span class="trk"><i class="${v>AL.load?'over':''}" style="width:${v/60*100}%"></i><b style="left:${AL.load/60*100}%"></b></span><span class="num">${v} min</span></div>`}).join('')}`,'os')}
+${more('What the Teams See','Each depot gets its own board, head office sees everyone',rows([['Weekly board, every Monday','<b>Top 10</b>','Posted to each depot by the agent, with the most improved driver'],['Monthly board, first working day','<b>Top 10</b>','The same, for the month, and the company top 10 across all depots'],['Each driver, privately','<b>Their own place</b>','Sent by WhatsApp, with the one thing that cost them most points'],['Head office and depot managers','<b>Everyone</b>','The full tables on this page']]),'au')}
+${more('Where Each Number Comes From','All of it is already collected, three need a check with you',rows([['Clock-in and clock-out against Finmile times',chip('Ready','g'),'Shift times and route start and finish in Finmile OS'],['Van load time',chip('Ready','g'),'Clock-in to route start, Finmile OS'],['Drops an hour',chip('Ready','g'),'Finmile OS'],['Poor proof of delivery',chip('Ready','g'),'The proof check on every delivery in Finmile OS'],['Founded errors',chip('Ready','g'),'The weekly complaint investigations, plus errors you add'],['Miles driven',chip('Partly','a'),'Mileage typed at the vehicle checks, usable on about half the days today'],['Pieces an hour',chip('To confirm','n'),'Needs the piece count on each order'],['At-fault accidents',chip('To confirm','n'),'The accident form needs an at-fault answer']]),'mx')}`}],
+reports:['calendar','Reports',()=>`${head('Reports','Set a report up once and it sends itself: daily, weekly or monthly, to whoever needs it.')}
+${note('4 reports are set up and the next ones go out on Monday at 07:00. Nobody has to pull them by hand.')}
+<div class="tiles">
+${tile('calendar','Reports Set Up','4','2 weekly, 1 monthly, 1 weekly and monthly','mn')}
+${tile('circle-check','Sent This Month','14','all delivered','au')}
+${tile('users','People Receiving','11','head office and depot managers','mn')}
+${tile('clock','Next One Goes','Mon 07:00','head office damage summary','au')}</div>
+<div class="c">${src('mn')}<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><div><h2>Your Reports</h2><p class="h">Each one is built from the screens on this dashboard.</p></div><a class="lnk2" style="min-height:37px;background:var(--ink);color:#f8f8f1;border-color:var(--ink)">${ico('plus')} New report</a></div>
+<table><tr><th>Report</th><th>Depots</th><th>How often</th><th>Goes to</th><th>Next</th><th></th></tr>${RP.map(r=>`<tr><td><b>${r[0]}</b><small>${r[1]}</small></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${chip('On','g')}</td></tr>`).join('')}</table></div>
+<div class="c" style="margin-top:16px">${src('mn')}<h2>New Report</h2><p class="h">Four choices, then it runs on its own.</p>
+${rows([['1. What goes in','<span class="seg"><a class="on">Vehicle damage</a><a>Delivery errors</a><a>Miles per van</a><a>Leaderboards</a><a>Checks</a><a>Hours</a></span>','Anything on the dashboard, one or several'],['2. Which depots','<span class="seg"><a class="on">All depots</a><a>A region</a><a>One depot</a></span>'],['3. How often','<span class="seg"><a>Daily</a><a class="on">Weekly</a><a>Monthly</a></span>','And the dates it covers: last day, last week, last month, or any range'],['4. Who gets it','<span class="seg"><a class="on">Email</a><a>Excel attached</a></span>','Add as many people as you like']])}</div>
+<p class="sec">More</p>
+${more('Reports the Agents Already Send','The daily depot email and the damage emails carry on as they are',rows([['Daily depot email',chip('Running','g'),'10:00, to the depot team'],['Damage email to the depot manager',chip('Running','g'),'Straight away, when damage is found'],['Head office version of the damage email',chip('Being built','a'),'The same damage, summed up for head office'],['Vans where the plate does not match',chip('Friday 27 Nov','a'),'What the driver told us against the plate on the system']]),'au')}`],
+agents:['bot','Agents',()=>{
+ const J=[['Vehicle check compliance','Chases a missing check-in once a route has started',212],['Check-outs before leaving','Chases a missing check-out when the route ends',198],['New damage at a check',"Compares photos with the van's last check",187],['Keep the fleet healthy','Vans to look at and miles driven off shift, Mondays',4],['Hours and long days','Hours, long days, first drop and stops',15],['Warehouse daily check','Sends the checksheet, reminds at 13:00, logs it',19],['Forklift daily check','Sends the checklist, reminds at 13:00, logs it',19],['Pallet truck weekly check','Sends the checklist on Mondays',3],['Head driver inspection','Weekly form to the head driver, starts 23 Nov',0],['Head driver follow-up','Follows up what an inspection found',6]];
+ const N=['Complaints: check each one','Complaints weekly log','Proof of delivery review','Missed delivery recovery','Previous day closeout','Driver route acceptance','Loading scan reconciliation','New driver contact readiness','Weekly fleet report','Defects and alerts','Van use and miles'];
+ if(!inS('Nottingham'))return `${head('Agents','What your Finmile Autonomy agents are doing here.')}
+${note('the agents run their jobs at Nottingham today. Here the address check runs every working morning, and the rest follows as each depot goes live.')}
+<div class="c">${src('au')}<h2>Agents in ${scl()}</h2>${rows([['Address check',chip('Running','g'),'Every working morning, before routes are planned'],['Fleet Manager and its jobs',chip('Planned','n'),'Vehicle checks, damage, hours and site checks'],['Customer Care Manager',chip('Planned','n'),'Complaint checks']])}<div style="margin-top:14px"><a class="lnk2" onclick="drill('Nottingham')">See the agents at Nottingham ${ico('arrow-up-right')}</a></div></div>`;
+ return `${head('Agents','What your Finmile Autonomy agents are doing, and what has changed since they started.')}
+${note('10 jobs are running in Nottingham and closed 1,286 jobs this month. Both vehicle checks are up 13 points since the agents started.')}
+<div class="tiles">
+${tile('circle-check','Jobs Closed','1,286','this month, each one with proof','au')}
+${tile('bot','Jobs Running','10','of 21 built, at Nottingham','au')}
+${tile('users','Waiting for Your Team','7','approvals and questions','au','warn')}
+${tile('building-2','Depots Covered',all()?'1 of 8':'1 of '+D.length,all()?'Nottingham live, 7 planned':'Nottingham live, United Kingdom','au')}</div>
+<div class="c">${src('mx')}<h2>Since the Agents Started</h2><p class="h">September and October, before the agents, against last week. Measured the same way every week.</p>
+<table><tr><th>Measure</th><th class="num">Before</th><th class="num">Last week</th><th class="num">Change</th></tr>${[['Both vehicle checks done','61%','74%','up 13 points','g'],['First drop on time','11%','27%','up 16 points','g'],['Routes over 7 hours on the road','57%','52%','down 5 points','g'],['Hours at time and a half','14 to 30 h','9 to 21 h','down 5 h','g'],['Deliveries 50 m or more from the address','2.6%','1.9%','down 0.7 points','g'],['Planned miles, a week','46,200','45,100','down 1,100','g'],['Damage and repairs','your figure','your figure','to be agreed','n']].map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${chip(r[3],r[4])}</td></tr>`).join('')}</table></div>
+<p class="sec">More</p>
+${more('Jobs Running','10 jobs, run by the Fleet Manager agent',`<table><tr><th>Job</th><th class="num">Closed this month</th></tr>${J.map(j=>`<tr><td><b>${j[0]}</b><small>${j[1]}</small></td><td class="num">${j[2]||'-'}</td></tr>`).join('')}</table>`,'au')}
+${more('Ready to Switch On','11 more jobs are built, including complaints and proof of delivery review',rows(N.map((n,i)=>[n,chip(i?'Built, off':'Set up, not on',i?'n':'a')])),'au')}
+${more('Checks and Reports That Run by Themselves','Address check on all 8 depots, the daily depot email, and 6 more',rows([['Address check',chip('Running','g'),'Every working morning, all 8 depots'],['Daily depot email',chip('Running','g'),'10:00, to the depot team'],['Accident form notice',chip('Running','g'),'When a form comes in'],['Forms on request',chip('Running','g'),'8 forms by text or WhatsApp'],['Monday head office email',chip('Trial','a'),'Mondays 07:00'],['Route planning',chip('Trial','a'),'Nottingham, plan sent for review'],['Right door picture',chip('Built, off','n'),'Street picture of the door by WhatsApp'],['Morning traffic check',chip('Built, off','n'),'05:00']]),'au')}
+${more('The Three Agents','Henry, Fleet Manager and Customer Care Manager',rows([['Henry',chip('Running','g'),'Answers the depot line by call, text and WhatsApp, and sends any form on request'],['Fleet Manager',chip('Running','g'),'10 jobs running, 8 more built'],['Customer Care Manager',chip('Set up, not on','a'),'Complaints job set up, 2 more built']]),'au')}`}]};
+
+function drawer(h){document.getElementById('drawer').innerHTML=`<a class="lnk2 cl" onclick="closeDrawer()">Close</a>`+h;document.body.classList.add('dr');document.querySelectorAll('details.switch').forEach(d=>d.open=false)}
+function closeDrawer(){document.body.classList.remove('dr');document.body.classList.remove('chat')}
+function openDepot(n){drill(n)}
+const depCard=d=>`<div class="c">${src('mx')}<h2>${d.n}: Score</h2><p class="h">The same card the depot manager gets on Monday.</p><div class="dscore">${sc(d.score)}<b>Rank ${crk(d)} in ${DEPC[d.n]}</b><span>${mv(d)} on last week</span></div>${d.ar.map(a=>`<div class="arow"><div><b>${a[0]}</b><small>${a[2]}</small></div><span class="bar"><i style="width:${a[1]}%"></i></span>${sc(a[1])}</div>`).join('')}</div>`;
+
+// Click a number in the depot grid to see what is behind it. Example breakdowns, made from the depot's own figures.
+const cl2=(n,k,h)=>`<a class="cellk" onclick="openCell('${n}','${k}')" title="See the breakdown">${h}</a>`;
+const spread=(n,w)=>{const t=w.reduce((a,b)=>a+b,0);let left=n;return w.map((x,i)=>{const v=i==w.length-1?left:Math.min(left,Math.round(n*x/t));left-=v;return v})};
+function openCell(n,k){const d=DALL.find(x=>x.n==n),dd=Math.round(d.o/40);let t,sub,body,to,tl;
+ const none=w=>`<div class="c"><p class="h" style="margin:0">${w}</p></div>`;
+ if(k=='e'){const ty=spread(d.e,[5,2,2,1,1]),dr=spread(d.e,[4,3,2,2]);t='Delivery Errors';sub=`${d.e} founded errors in the last 4 weeks, ${(d.e/d.o*10000).toFixed(0)} for every 10,000 deliveries.`;to='deliveries';tl='Deliveries';
+  body=d.e?`<div class="c"><h2>By Type</h2>${rows([['Wrong door number',ty[0]],['Left without a signature',ty[1]],['Wrong address',ty[2]],['Delivered early or late',ty[3]],['Item missing',ty[4]]].filter(r=>r[1]).map(r=>[r[0],'<b>'+r[1]+'</b>']))}</div><div class="c"><h2>By Driver</h2><p class="h">Each one checked by the complaints agent against the route and the photo.</p>${rows(['Driver A','Driver K','Driver O','Other drivers'].map((x,i)=>[x,dr[i]]).filter(r=>r[1]).map(r=>[r[0],r[1]>2?chip(r[1],'r'):'<b>'+r[1]+'</b>']))}</div>`:none('No founded errors in this period.')}
+ else if(k=='dm'){const L=[];for(let i=0;i<d.o14;i++)L.push([['Rear door dent','Nearside mirror broken','Bumper scuffed','Sliding door catch','Wheel arch scrape','Tail light cracked'][i%6],16+i*5,i%3==0?'P1':'P2',i%2?'':'"Booked in", '+(12+i)+' Nov']);for(let i=0;i<d.nd;i++)L.push([['Front bumper scrape','Wing mirror cover missing'][i%2],1+i*2,'P1','']);
+  t='Vehicle Damage';sub=`${d.nd} new this week and ${d.o14} open for more than 14 days.`;to='fleet';tl='Fleet and Sites';
+  body=L.length?`<div class="c"><h2>Each One</h2><p class="h">Levels are examples until yours are set.</p>${L.map((r,i)=>`<div class="row"><div><b>Van ${n[0]}${i+1}, ${r[0].toLowerCase()}</b><small>${r[1]} day${r[1]==1?'':'s'} open. ${r[3]?'Manager: '+r[3]:'No manager comment yet'}</small></div><div>${chip(r[2],r[2]=='P1'?'a':'n')} ${r[1]>14?chip('Overdue','r'):chip('New','a')}</div></div>`).join('')}</div>`:none('No new damage, and nothing open for more than 14 days.')}
+ else if(k=='acc'){const A=[['12 Nov','Reversing, rear bumper','At fault'],['9 Nov','Kerb strike, tyre','At fault'],['6 Nov','Third party, door mirror','Not at fault']];t='Accidents';sub=`${d.acc} accident form${d.acc==1?'':'s'} this month.`;to='fleet';tl='Fleet and Sites';
+  body=d.acc?`<div class="c"><h2>Each One</h2><p class="h">From the accident form the driver fills in with the agent.</p>${A.slice(0,d.acc).map(r=>`<div class="row"><div><b>${r[1]}</b><small>${r[0]}</small></div>${chip(r[2],r[2]=='At fault'?'r':'n')}</div>`).join('')}</div>`:none('No accidents this month.')}
+ else if(k=='ck'){const miss=Math.round(dd*(100-d.ck)/100),m=spread(miss,[2,3]);t='Both Vehicle Checks';sub=`${d.ck}% of driver-days did both checks. The target is 95%.`;to='fleet';tl='Fleet and Sites';
+  body=`<div class="c"><h2>The Count Behind It</h2>${rows([['Driver-days in the period','<b>'+dd+'</b>'],['Did both checks','<b>'+(dd-miss)+'</b>'],['Missed the check-in','<b>'+m[0]+'</b>'],['Missed the check-out','<b>'+m[1]+'</b>'],['Did it after the agent called','<b>'+Math.round(miss*.7)+' of '+miss+'</b>']])}</div><div class="c"><h2>Who Missed Most</h2>${rows([['Driver B',chip(Math.max(1,Math.round(miss*.25)),'r'),'Missed check-out'],['Driver N',chip(Math.max(1,Math.round(miss*.15)),'a'),'Missed check-in'],['Other drivers','<b>'+Math.max(0,miss-Math.max(1,Math.round(miss*.25))-Math.max(1,Math.round(miss*.15)))+'</b>']])}</div>`}
+ else if(k=='h7'){const r7=Math.max(1,Math.round(d.h7/1.6));t='Hours Over 7 on the Road';sub=`${d.h7} hours over 7 on the road, a week.`;to='people';tl='People';
+  body=`<div class="c"><h2>Where the Hours Went</h2>${rows([['Routes over 7 hours','<b>'+r7+'</b>'],['Average time over, a route','<b>'+Math.round(d.h7/r7*60)+' min</b>'],['Drivers into time and a half','<b>'+Math.round(d.h7/20)+'</b>'],['First drop on time','<b>'+d.fd+'%</b>'],['Drops that took over 10 minutes','<b>'+d.d10+'</b>']])}</div><div class="c"><h2>Longest Days</h2>${rows([['Driver C',chip((d.h7*.22).toFixed(1)+' h','r'),'Over on 4 days'],['Driver D',chip((d.h7*.16).toFixed(1)+' h','a'),'Route runs long every day'],['Other drivers','<b>'+(d.h7*.62).toFixed(1)+' h</b>']])}</div>`}
+ else if(k=='mdr'){const w=d.mc-d.mk,wk=spread(d.mc,[1,1,1,1]),wr=spread(w,[2,3,2,3]);t='MDR Accuracy';sub=`${d.mdr}% of packets correct in the last 4 weeks. MDR is Medical Device Regulation, counted once a week.`;to='fleet';tl='Fleet and Sites';
+  body=`<div class="c"><h2>The Count Behind It</h2><p class="h">Entered by the depot.</p>${rows([['Packets counted','<b>'+fmt(d.mc)+'</b>'],['Packets correct','<b>'+fmt(d.mk)+'</b>'],['Packets wrong',w>20?chip(w,'r'):'<b>'+w+'</b>'],['Accuracy',pc(d.mdr,99,97)]])}</div><div class="c"><h2>Week by Week</h2>${rows(['Week to 1 Nov','Week to 8 Nov','Week to 15 Nov','Week to 22 Nov'].map((x,i)=>[x,pc((wk[i]-wr[i])/wk[i]*100,99,97),wk[i]+' counted, '+wr[i]+' wrong']))}</div>`}
+ else{const ex=d.am-d.rm;t='Miles Over Plan';sub=`${d.ov}% more miles driven than planned in the last 4 weeks.`;to='miles';tl='Mileage';
+  body=`<div class="c"><h2>The Count Behind It</h2>${rows([['Miles planned','<b>'+fmt(d.rm)+'</b>'],['Miles driven','<b>'+fmt(d.am)+'</b>'],['Extra miles','<b>'+fmt(ex)+'</b>'],['Fuel for the extra miles','<b>about £'+fmt(Math.round(ex*.257))+'</b>','At 25.7p a mile'],['Driver-days more than 50% over','<b>'+Math.round(d.ov/3)+'</b>']])}</div><div class="c"><h2>Furthest Over</h2><p class="h">Shown, never scored. There can be a good reason for a different route.</p>${rows([['Driver A',chip('+'+Math.round(d.ov*1.8)+'%','r')],['Driver B',chip('+'+Math.round(d.ov*1.4)+'%','a')],['Driver K','<b>+'+Math.round(d.ov*1.1)+'%</b>']])}</div>`}
+ drawer(`<p class="eyebrow">${n}</p><h1>${t}</h1><p class="sub">${sub}</p>${body}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="lnk2" href="#${to}">Open ${tl} ${ico('arrow-up-right')}</a><a class="lnk2" onclick="openDepot('${n}')">Show ${n} only ${ico('arrow-up-right')}</a></div>`)}
+
+// Ask about your data: an example conversation. Canned answers, example figures.
+const btn=(t,act,pri)=>`<a class="lnk2${pri?' pri':''}" ${act}>${t}</a>`,nav=(t,h)=>btn(t+' '+ico('arrow-up-right'),`href="#${h}"`);
+const CH={
+ best:{q:'Who is my best-performing driver?',st:['Read 4 weeks of routes for 138 drivers','Checked errors, accidents and proof of delivery','Compared load time and time in the depot'],a:()=>`<p><b>Driver F at Nottingham.</b> Score 100 this week and top for the month too: no founded errors, no accidents, no poor proof of delivery, and loaded in 24 minutes a day against a 30 minute allowance.</p>${rows([['1. Driver F, Nottingham',chip('100','g')],['2. Driver Q, Nottingham',chip('100','g')],['3. Driver H, NCHC',chip('99','g')]])}<div class="cact">${nav('Open the leaderboard','leaders')}${btn('Who needs the most help?',`onclick="ask('help')"`)}</div>`},
+ help:{q:'Who needs the most help?',st:['Ranked the bottom 10 drivers','Looked for the same issue three weeks running','Checked whether the route plan is the cause'],a:()=>`<p><b>Driver A at Exeter, score 63.</b> Two founded errors this week, both wrong door number. Loading takes 48 minutes a day, and first drop was late on 9 days.</p><p>The plan is not the cause: other drivers on the same routes run to time.</p><p><b>What I would do:</b> a conversation this week about door numbers, and ask the depot to look at the morning load.</p><div class="cact">${btn('Draft a note to the Exeter manager',`onclick="ask('note')"`,1)}${nav('Open the leaderboard','leaders')}</div>`},
+ note:{q:'Draft a note to the Exeter manager about Driver A',st:['Pulled the two complaint investigations','Added the load times for the last 4 weeks'],a:()=>`<p>Here is a draft. Nothing is sent until you press send.</p><div class="cmail"><small>To: Exeter depot manager &nbsp; Subject: Driver A, two wrong door numbers this week</small>Hi, Driver A had two founded errors this week, both delivered to the wrong door number (photos attached). Loading is also taking 48 minutes a day against a 30 minute allowance. Could you have a word this week and let me know what you find? Thanks.</div><div class="cact">${btn('Send','',1)}${btn('Edit','')}${btn('Attach the two investigations','')}</div>`},
+ excel:{q:'Send me miles per van for Exeter in November, as Excel',st:['Pulled the readings from 412 vehicle checks','Left 3 days with no reading as gaps, not guesses','Built the file'],a:()=>`<p>Done. 7 vans, 1 to 22 November, 44,100 miles in total.</p><div class="cfile"><div><b>Exeter miles per van, 1 to 22 Nov.xlsx</b><small>112 rows, one per van per day</small></div>${btn(ico('download')+' Download','',1)}</div><p>Want this on the 1st of every month without asking?</p><div class="cact">${nav('Make it a monthly report','reports')}${nav('Open Mileage','miles')}</div>`},
+ why:{q:"Why did Luton's score drop?",st:['Compared this week with the 4 weeks before','Checked each of the six score areas','Read the route times against the plan'],a:()=>{const d=DALL.find(x=>x.n=='Luton');return `<p><b>Luton is at ${d.score}, down ${d.prev-d.score}. Hours are the reason.</b> ${d.h7} hours over 7 on the road a week, and 13 of 14 routes ran over the plan by about 110 minutes a day. The other areas held steady.</p>${d.ar.map(a=>`<div class="arow"><div><b>${a[0]}</b></div><span class="bar"><i style="width:${a[1]}%"></i></span>${sc(a[1])}</div>`).join('')}<p style="margin-top:9px">This looks like a plan problem, not a driver problem: the same routes run long whoever drives them.</p><div class="cact">${btn('Show Luton only '+ico('arrow-up-right'),`onclick="setScope('depot','Luton')"`,1)}${nav('Routes to re-plan','fleet')}</div>`}},
+ alert:{q:'Tell me if any safety damage passes its fix-by date',st:['Read the damage tracker','Found 2 top-level items open now'],a:()=>`<p>${chip('Alert on','g')} I will email you the moment a top-level item passes its fix-by date, and again each day until the manager comments.</p><p><b>Two are overdue right now:</b> Forklift 2 at Portsmouth (mast chain, reported 4 times, 9 days open) and Van P3 at Portsmouth (brake warning light, no manager comment).</p><div class="cact">${nav('Open the damage tracker','fleet')}${btn('Change who gets it','')}${btn('Turn off','')}</div>`},
+ board:{q:'Summarise this week for the board in five lines',st:['Read every screen on this dashboard','Kept only what moved by 5 points or more','Checked each line against its figure'],a:()=>`<p>1. 99.90% of 40,420 deliveries were made correctly.<br>2. Founded delivery errors fell to 39, with 18 at Exeter and York.<br>3. Vehicle checks reached 94% of driver-days, up from a usual 86%.<br>4. 35 damage reports are open, 2 at the top safety level and overdue.<br>5. Overtime fell by 22 hours to 186.</p><div class="cact">${btn('Copy','',1)}${btn(ico('download')+' As a slide','')}${btn('Email it to me every Monday','')}</div>`}};
+let asked=new Set();
+const chatMsg=k=>{const c=CH[k];return `<div class="cu">${c.q}</div><div class="ca"><div class="cst">${c.st.map(x=>`<span>${ico('circle-check')}${x}</span>`).join('')}</div>${c.a()}</div>`};
+function sug(){const l=Object.keys(CH).filter(k=>!asked.has(k)&&k!='note');document.getElementById('sug').innerHTML=l.length?'<small>Try asking</small>'+l.map(k=>`<a class="chip n" onclick="ask('${k}')">${CH[k].q}</a>`).join(''):''}
+function ask(k){if(asked.has(k))return;asked.add(k);const c=document.getElementById('chat');c.insertAdjacentHTML('beforeend',chatMsg(k));sug();c.lastElementChild.previousElementSibling.scrollIntoView({behavior:'smooth',block:'start'})}
+function openChat(){asked=new Set(['best']);drawer(`<p class="eyebrow">Your Finmile agent</p><h1>Ask About Your Data</h1><p class="sub">It reads the same numbers as this dashboard, shows what it checked, and can hand you a file, a draft or an alert. Example conversation, about the United Kingdom.</p><div id="chat">${chatMsg('best')}</div><div id="sug"></div><div class="ask" style="margin:0;max-width:none"><div style="background:#fff;border-color:var(--border-strong);color:var(--text-muted)">Ask a follow-up</div><span style="background:var(--ink);color:#fff">Ask</span></div>`);document.body.classList.add('chat');sug()}
+
+function mdrRow(i){const c=+document.getElementById('mc'+i).value,k=+document.getElementById('mk'+i).value;document.getElementById('ma'+i).innerHTML=c>0&&k>=0&&k<=c?pc(k/c*100,99,97):chip('Check the numbers','a')}
+
+function openDriver(i){const r=R[i];
+ drawer(`<p class="eyebrow">Driver card</p><h1>${r[0]}</h1><p class="sub">${r[1]}, ${r[2]} routes in the last 4 weeks.</p>
+<div class="c">${rows([['Pace',chip(r[3].toFixed(2),r[3]>1.2?'r':r[3]>1.1?'a':'g'),'Real time on the road for each planned hour'],['First drop on time','<b>'+r[4]+'%</b>'],['Drops that took over 10 minutes','<b>'+r[5]+'</b>'],['Stopped beyond the break','<b>'+r[6]+' min</b>'],['Both vehicle checks',pc(r[8])],['Paid hours, last 7 days','<b>'+r[9].toFixed(1)+'</b>'],['Miles over plan','<b>+'+r[10]+'%</b>'],['Founded delivery errors, 3 months','<b>'+r[11]+'</b>']])}</div>
+<div class="c"><h2>What the Agent Has Done</h2>${rows([['Calls about a missing check','<b>'+(r[7]=='g'?0:6)+'</b>'],['Forms sent by WhatsApp','<b>'+(r[7]=='g'?0:5)+'</b>'],['Did it after the call','<b>'+(r[7]=='g'?'-':'4 of 6')+'</b>']])}</div>`)}
+function go(){{const m=location.search.match(/lvl=(\w+)/);if(m)LBS.lvl=m[1];const q=location.search.match(/per=(\w+)/);if(q)LBS.per=q[1]}const h=location.hash.slice(1)||'week',[k,dep,cell]=h.split('~');const p=P[k]||P.week;if(dep){const dn=decodeURIComponent(dep);applyScope(...resolve(dn));if(!cell)try{history.replaceState(null,'',location.pathname+location.search+'#'+k)}catch(e){}}
+ document.getElementById('nav').innerHTML=navHTML(P[k]?k:'week');
+ {const pt=path(),ct=pt[1]&&pt[1][1],co=pt[2]&&pt[2][1],on=(t,n)=>SC.t==t&&SC.n==n?'on':'';
+ let m=`<a class="${SC.t=='global'?'on':''}" onclick="setScope('global','')">Global${chip('15 countries','n')}</a><small>Continent</small>`+CONTS.map(t=>`<a class="${on('continent',t)}" onclick="setScope('continent','${t}')">${t}${chip(pl(WORLD.filter(w=>w[2]==t).length,'country').replace('countrys','countries'),'n')}</a>`).join('');
+ if(ct)m+=`<small>Countries in ${ct}</small>`+WORLD.filter(w=>w[2]==ct).map(w=>`<a class="${on('country',w[0])}" onclick="setScope('country','${w[0]}')"><span>${flag(w[0])}${w[0]}</span>${sc(cgrp(w[0]).score)}</a>`).join('');
+ if(co)m+=`<small>Regions in ${co}${co==UK?', to set with you':''}</small>`+CTRY[co].regs.map(r=>`<a class="${on('region',r)}" onclick="setScope('region','${r}')">${r}${chip('Example','n')}</a>`).join('')+`<small>Depots in ${co}</small>`+RKALL.filter(d=>DEPC[d.n]==co).map(d=>`<a class="${on('depot',d.n)}" onclick="setScope('depot','${d.n}')"><span>${d.n}${d.ex?' '+chip('Example','n'):''}</span>${sc(d.score)}</a>`).join('');
+ document.getElementById('depmenu').innerHTML=m}
+ document.getElementById('scn').textContent=scl();document.getElementById('scs').textContent=SC.t=='global'?'15 countries, '+DALL.length+' depots':SC.t=='continent'?'Continent, '+U().length+' countries':SC.t=='country'?'Country, '+D.length+' depots':SC.t=='region'?'Region in '+RGN[SC.n].c:'Depot in '+DEPC[SC.n];document.querySelectorAll('details.switch').forEach(d=>d.open=false);
+ document.getElementById('main').innerHTML=p[2]();closeDrawer();if(k!='map'||MV.lastK!='map')scrollTo(0,0);MV.lastK=k;if(k=='map')mapInit();else mapStop();
+ if(location.search.includes('src'))document.body.classList.add('src');
+ if(location.search.includes('open'))document.querySelectorAll('details.more').forEach((d,i)=>{if(i<2)d.open=true});
+ if(dep&&cell){document.body.classList.add('nt');openCell(decodeURIComponent(dep),cell)}
+ if(location.search.includes('menu'))document.querySelector('details.switch').open=true;
+ if(location.search.includes('chat')){document.body.classList.add('nt');openChat();(location.search.match(/chat=([\w,]+)/)||[,''])[1].split(',').filter(Boolean).forEach(ask)}}
+
+// ================= Version 5 =================
+IC.globe='<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>';
+IC.sliders='<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>';
+const isIC=()=>D.every(d=>d.card=='ic');
+const cardsHere=()=>[...new Set(D.map(d=>d.card))];
+const cardChip=()=>{const c=cardsHere();return `<a class="f cardf" href="#cards" title="Open Scorecards"><small>Scorecard${c.length>1?'s':''}</small>${c.length>1?c.length+' in view':SCD[c[0]].n}</a>`};
+const NAVORD=['week','map','deliveries','people','fleet','miles','leaders','cards','reports','agents'];
+const navHTML=k=>{const ic=isIC(),act=ic&&k=='leaders'?'people':k;return NAVORD.filter(id=>!(ic&&id=='leaders')).map(id=>{const v=P[id];return `<a href="#${id}" class="nav-item ${id==act?'active':''}">${ico(v[0])}${ic&&id=='people'?'Contractors':v[1]}</a>`}).join('')};
+const scopeG=()=>one()?RK[0]:grp(scl(),'scope',D);
+const cs=()=>one()?cur(DEPC[SC.n]):SC.t=='region'?cur(RGN[SC.n].c):SC.t=='country'?cur(SC.n):'';
+const exIC=()=>!D.every(d=>d.ex)?chip('Example contractor figures','n'):'';
+
+// ---- This Week, on the contractor scorecard
+function weekIC(){const o=one(),g=scopeG(),c=cs()||'$',cap=t=>t[0].toUpperCase()+t.slice(1);
+ const it=(cls,n,h,p,ev,act,t)=>`<div class="item"><span class="rk ${cls}">${n}</span><div><h3>${h}</h3><p>${p}</p><div class="ev">${ev.map(e=>chip(e,'n')).join('')}</div></div><a class="lnk2" ${act}>${t} ${ico('arrow-up-right')}</a></div>`;
+ const pg={'On-Time Pickup':['deliveries','Deliveries'],'On-Time Delivery':['deliveries','Deliveries'],Scanning:['deliveries','Deliveries'],Complaints:['deliveries','Deliveries'],'Key Accounts':['deliveries','Deliveries'],'Vehicle Utilisation':['fleet','Fleet and Sites'],'Contractor Turnover':['people','Contractors']};
+ const key={'On-Time Pickup':'sP','On-Time Delivery':'sO',Scanning:'sS',Complaints:'sQ','Key Accounts':'sK','Vehicle Utilisation':'sV','Contractor Turnover':'sT'};
+ const srt=[...g.ar].sort((a,b)=>a[1]-b[1]),worstAt=a=>o?'':` Lowest at ${[...D].sort((x,y)=>x[key[a[0]]]-y[key[a[0]]])[0].n}.`;
+ const look=srt.slice(0,3).map((a,i)=>it(rag(a[1]),i+1,a[0],cap(a[2])+'.'+worstAt(a)+' This area scores '+a[1]+' of 100.',[a[1]+' of 100'],`href="#${pg[a[0]][0]}"`,pg[a[0]][1])).join('');
+ const cel=[...srt].reverse().slice(0,2).map((a,i)=>it('g',i+1,a[0]+(a[1]>=80?': a strong area':': the best of the seven'),cap(a[2])+'.',[a[1]+' of 100'],`href="#${pg[a[0]][0]}"`,pg[a[0]][1])).join('')+(o?'':it('g',3,`${RK[0].n}: best in ${scl()}`,`Score ${RK[0].score}, strongest on ${RK[0].high[0].toLowerCase()}.`,['score '+RK[0].score],`onclick="drill('${RK[0].n}')"`,RK[0].n));
+ return `${head('This Week','The last four weeks. Written on Monday from every number on this dashboard.')}
+<div class="brief"><div class="by">${ico('sparkles')} Weekly briefing, written by your Finmile agent, Monday 07:00</div>
+<h2>${scl()} scores ${g.score} of 100 on the contractor scorecard. ${cap(srt[0][0].toLowerCase())} is holding it back, and ${srt[srt.length-1][0].toLowerCase()} is the strongest area.</h2>
+<p><b>${g.otp}% of pickups and ${g.ot}% of deliveries were on time.</b> <b>${g.scan}% of parcels were scanned at every step.</b> <b>${g.cmp} complaints for every 10,000 deliveries.</b> Hours are not shown here: this view is for contractors.</p>
+<div class="ask" style="cursor:pointer" onclick="openChat()"><div>${ico('sparkles')} Ask about your data, for example: which contractor group should get more work?</div><span>Ask</span></div></div>
+<div class="tiles k6">
+${tile('package','Total Orders',fmt(sum('o')),'in the last 4 weeks','os','','deliveries')}
+${tile('clock','On-Time Pickup',g.otp+'%','pickups inside the window','os','','deliveries')}
+${tile('circle-check','On-Time Delivery',g.ot+'%','deliveries inside the window','os','','deliveries')}
+${tile('file-check','Scanning',g.scan+'%','parcels scanned at every step','os','','deliveries')}
+${tile('triangle-alert','Complaints',g.cmp,'for every 10,000 deliveries','mx','','deliveries')}
+${tile('gauge','Cost per Drop',c+g.cpd.toFixed(2),'target '+c+g.cpt.toFixed(2)+', example until costs are loaded','mn','','people')}</div>
+<div class="grid" style="grid-template-columns:1.4fr 1fr">
+<div class="grid">
+<div class="c"><h2>Look at First</h2><p class="h">The three lowest areas on this scorecard.</p>${look}</div>
+<div class="c"><h2>Worth Celebrating</h2><p class="h">Say it to the people who did it.</p>${cel}</div></div>
+${o?`<div class="c">${src('mx')}<h2>${g.n}: Score</h2><p class="h">Seven areas on the contractor scorecard.</p><div class="dscore">${sc(g.score)}<b>Rank ${crk(g)} in ${DEPC[g.n]}</b><span>${mv(g)} on last week</span></div>${g.ar.map(a=>`<div class="arow"><div><b>${a[0]}</b><small>${a[2]}</small></div><span class="bar"><i style="width:${a[1]}%"></i></span>${sc(a[1])}</div>`).join('')}</div>`
+:`<div class="c">${src('mx')}<h2>Depots, Ranked</h2><p class="h">Score out of 100 on the contractor scorecard. Click a depot to open it.</p>
+${RK.map((d,i)=>`<a class="drow" onclick="drill('${d.n}')"><span class="rk ${rag(d.score)}">${i+1}</span><div><b>${d.n}</b><small>${d.score>=80?'Strongest on '+d.high[0].toLowerCase():'Held back by '+d.low[0].toLowerCase()}</small></div><span class="mv">${mv(d)}</span>${sc(d.score)}</a>`).join('')}</div>`}</div>
+<div class="c" style="margin-top:16px">${src('mx')}<h2>${o?'Where the Problem Is':"Where Each Depot's Problem Is"}</h2><p class="h">The seven scored areas, side by side, with cost per drop next to them. Good and bad levels are examples until set with the US team. ${exIC()}</p>
+<table><tr><th>Depot</th><th class="num">On-time pickup</th><th class="num">On-time delivery</th><th class="num">Scanning</th><th class="num">Complaints per 10,000</th><th class="num">Key accounts</th><th class="num">Vehicle utilisation</th><th class="num">Contractor turnover</th><th class="num">Cost per drop</th></tr>
+${RK.map(d=>`<tr><td>${dl(d.n)}</td><td class="num">${chip(d.otp+'%',rag(d.sP))}</td><td class="num">${chip(d.ot+'%',rag(d.sO))}</td><td class="num">${chip(d.scan+'%',rag(d.sS))}</td><td class="num">${chip(d.cmp,rag(d.sQ))}</td><td class="num">${chip(d.ka+'%',rag(d.sK))}</td><td class="num">${chip(d.vu+'%',rag(d.sV))}</td><td class="num">${chip(d.turn+'%',rag(d.sT))}</td><td class="num">${cur(DEPC[d.n])+d.cpd.toFixed(2)}</td></tr>`).join('')}</table></div>
+<p class="sec">More</p>
+${more('How the Score Works','Seven areas on the contractor scorecard, with weights you can change',rows([...SCD.ic.areas.map(a=>[a[0],'<b>'+a[1]+'%</b>',a[2]]),...SCD.ic.shown.map(a=>[a[0],chip(a[1].split('.')[0],'n'),a[1].includes('.')?a[1].split('. ')[1]:''])])+`<p class="h" style="margin:12px 0 0"><a class="lnk2" href="#cards">Open Scorecards ${ico('arrow-up-right')}</a></p>`)}
+${more('Still Needed From Life Couriers','Gross margin and the cost figures behind cost per drop',rows([['Gross margin, by contractor, employed and third party',chip('Needs Life Couriers data','a'),'On the Americas scorecard. It needs revenue and cost figures that are not in Finmile'],['Cost per drop',chip('Example','n'),'Needs contractor rates and leasing costs. The figures here are examples'],['Pool-to-target',chip('To define','n'),'On the Americas scorecard. To define with the US team'],['Vehicle utilisation',chip('To define','n'),'On the Americas scorecard. The definition is to agree with the US team']]))}`}
+
+// ---- Contractors: replaces People and Leaderboards where drivers are contractors
+const CG=()=>D.flatMap(d=>[0,1,2].map(i=>{const r=rng('cg'+d.n+i),R=(a,b)=>a+r()*(b-a),ot=+Math.min(99.5,d.ot+R(-2.2,1.8)).toFixed(1),sc2=+Math.min(99.8,d.scan+R(-2.5,1.5)).toFixed(1),cm=+Math.max(.5,d.cmp+R(-3,4)).toFixed(1);
+ return {n:'Group '+d.n.slice(0,2).toUpperCase()+'-'+(i+1),dep:d.n,drv:Math.round(R(4,22)),share:[46,33,21][i],ot,sc:sc2,cm,s:Math.round(cl((ot-85)/14*100)*.45+cl((sc2-85)/14.5*100)*.3+cl(100-cm*2.6)*.25)}})).sort((a,b)=>b.s-a.s);
+function contractorsPage(){const g=scopeG(),G=CG(),c=cs()||'$',n3=Math.max(1,Math.round(G.length/3));
+ return `${head('Contractors','How each contractor group is doing. For head office only: contractors are never shown a ranking.')}
+${note(`${G[0].n} at ${G[0].dep} is the strongest contractor group, and ${G[G.length-1].n} at ${G[G.length-1].dep} the weakest. Nothing on this page is sent to contractors.`)}
+<div class="tiles">
+${tile('users','Contractors Active',G.reduce((a,x)=>a+x.drv,0),G.length+' contractor groups, in the last 4 weeks','os')}
+${tile('route','Drops Done by Contractors',g.mix[1]+'%',g.mix[0]+'% employed, '+g.mix[2]+'% vendor','os')}
+${tile('triangle-alert','Contractor Turnover',g.turn+'%','left in the quarter','mn','warn')}
+${tile('gauge','Cost per Drop',c+g.cpd.toFixed(2),'target '+c+g.cpt.toFixed(2)+', example until costs are loaded','mn')}</div>
+<div class="c">${src('mx')}<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2>Contractor Groups, Ranked</h2><span>${chip('Internal only','a')} ${chip('Example groups','n')}</span></div><p class="h">Ranked on on-time delivery, scanning and complaints. There are no hours here. The better groups can be offered more work.</p>
+<table><tr><th>#</th><th>Group</th><th class="num">Score</th><th class="num">Contractors</th><th class="num">Share of the depot's drops</th><th class="num">On time</th><th class="num">Scanning</th><th class="num">Complaints per 10,000</th><th>Suggested</th></tr>
+${G.map((x,i)=>`<tr><td><span class="rk ${rag(x.s)}">${i+1}</span></td><td><b>${x.n}</b><small>${x.dep}</small></td><td class="num">${sc(x.s)}</td><td class="num">${x.drv}</td><td class="num">${x.share}%</td><td class="num">${x.ot}%</td><td class="num">${x.sc}%</td><td class="num">${x.cm}</td><td>${i<n3?chip('Offer more work','g'):i>=G.length-n3?chip('Review','r'):chip('Keep as is','n')}</td></tr>`).join('')}</table></div>
+<p class="sec">More</p>
+${more('What Contractors See','Nothing. No ranking or score is published or sent to them',rows([['Leaderboards to the teams',chip('Off','n'),'Driver leaderboards are published only where drivers are employed'],['This ranking',chip('Internal only','a'),'For head office and depot managers'],['Routes',chip('Suggested','n'),'A route is suggested to a contractor, never instructed']]))}
+${more('Why There Are No Hours Here','Hours are not tracked for contractors',rows([['Overtime, time and a half, hours over 7',chip('Not shown','n'),'These apply to employed drivers only'],['Company drivers','<b>'+g.mix[0]+'%</b>','Their hours, checks and leaderboards follow the Employed Drivers scorecard'],['Hours of service',chip('Company drivers only','n'),'On the Americas scorecard, for employed drivers']]))}
+${more('Who Drives',g.mix[0]+'% employed, '+g.mix[1]+'% contractor, '+g.mix[2]+'% vendor',rows([['Employed',bar(g.mix[0])+'<b>'+g.mix[0]+'%</b>'],['Independent contractor',bar(g.mix[1])+'<b>'+g.mix[1]+'%</b>'],['Vendor driver',bar(g.mix[2])+'<b>'+g.mix[2]+'%</b>']]),'os')}`}
+
+// ---- Scorecards page
+function setCard(c,k){CARD[c]=k;DALL.filter(d=>DEPC[d.n]==c).forEach(rescore);RKALL.sort((a,b)=>b.score-a.score);applyScope(SC.t,SC.n);MV.cache=null;const y=scrollY;go();scrollTo(0,y)}
+function cardsPage(){const use=k=>WORLD.filter(w=>cardOf(w[0])==k),box=k=>{const c=SCD[k],u=use(k);return `<div class="c"><p class="eyebrow" style="margin:0">Scorecard</p><h2 style="font-size:20px">${c.n}</h2><p class="h">${c.s}</p>
+${c.areas.map(a=>`<div class="wrow"><div><b>${a[0]}</b><small>${a[2]}</small></div><span class="bar"><i style="width:${a[1]*4}%"></i></span><b class="num">${a[1]}%</b></div>`).join('')}
+<p class="h" style="margin:14px 0 6px"><b>Shown, not scored</b></p>${rows(c.shown.map(a=>[a[0],chip(a[1].split('.')[0],a[1].startsWith('Needs')?'a':'n')]))}
+<p class="h" style="margin:14px 0 6px"><b>Used by ${pl(u.length,'country').replace('countrys','countries')}</b></p><div>${u.map(w=>flag(w[0])).join('')||'<span class="h">None</span>'}</div></div>`};
+ return `${head('Scorecards','Each country is scored on what matters there. Change a country to another scorecard and the whole dashboard follows.')}
+${note(`${Object.keys(SCD).length} scorecards are set up. ${use('ic').map(w=>w[0]).join(', ')||'No country'} ${use('ic').length==1?'runs':'run'} on Independent Contractors, the other ${use('emp').length} on Employed Drivers.`)}
+<div class="g2">${box('emp')}${box('ic')}</div>
+<div class="c cardsw">${src('mn')}<h2>Which Scorecard Each Country Uses</h2><p class="h">Switch a country and watch its score, its pages and the map change. Every score is still out of 100, so countries on different scorecards can sit in one ranking.</p>
+<table><tr><th>Country</th><th>Scorecard</th><th class="num">Score</th><th>Held back by</th><th></th></tr>
+${WORLD.map(w=>{const g=cgrp(w[0]),k=cardOf(w[0]);return `<tr><td>${flag(w[0])}<b>${w[0]}</b></td><td><span class="seg"><a class="${k=='emp'?'on':''}" onclick="setCard('${w[0]}','emp')">Employed Drivers</a><a class="${k=='ic'?'on':''}" onclick="setCard('${w[0]}','ic')">Independent Contractors</a></span></td><td class="num">${sc(g.score)}</td><td>${g.low[0]}<small>${g.low[2]}</small></td><td><a class="lnk2" onclick="applyScope('country','${w[0]}');location.hash='week'">Open ${ico('arrow-up-right')}</a></td></tr>`}).join('')}</table>
+<p class="h" style="margin:14px 0 0">Example figures. Outside the United States, contractor figures are examples made for this demo.</p></div>
+<div class="c" style="margin-top:16px"><h2>What Changes When a Country Switches</h2>${rows([['This Week','<b>Headline numbers and briefing</b>','Six numbers for employed drivers, six different ones for contractors'],['Score','<b>Areas and weights</b>','Six areas or seven, each with its own weight'],['People','<b>Becomes Contractors</b>','No hours. Contractor groups are ranked for head office only'],['Leaderboards','<b>Not published</b>','Contractors are never shown a ranking'],['Global Map','<b>What you can colour by</b>','Vehicle utilisation appears where the scorecard has it'],['Reports and the Ask box','<b>Follow the scorecard</b>','They use the same numbers as the pages']])}</div>
+<p class="sec">More</p>
+${more('Adding a Scorecard','A third one is set up the same way',rows([['1. Pick the areas','<b>From what is collected</b>','For example a card for partner branches'],['2. Set the weights','<b>They add up to 100%</b>'],['3. Set good and bad levels','<b>Green, amber, red</b>','To set with each team'],['4. Choose the countries','<b>One scorecard for each country</b>']]))}
+${more('Still to Agree With the US Team','Four items from the Americas scorecard',rows([['Vehicle utilisation',chip('To define','n'),'Scored at 10%. The definition is to agree'],['Pool-to-target',chip('To define','n')],['Gross margin',chip('Needs Life Couriers data','a'),'Revenue and cost figures are not in Finmile'],['Good and bad levels',chip('To set','n'),'The levels on these screens are examples']]))}`}
+
+// ---- Global Map
+const MAPS={k:'score',by:'kpi'};
+const curOf=d=>d.grp?(CTRY[d.n]?cur(d.n):''):cur(DEPC[d.n]);
+const MK={score:['Score',d=>d.score,(v,d)=>v+'',(v,d)=>rag(v),1],
+ ot:['On Time',d=>d.ot,(v,d)=>v+'%',(v,d)=>v>=97?'g':v>=95?'a':'r',1],
+ dc:['Delivered Correctly',d=>d.dc,(v,d)=>v+'%',(v,d)=>v>=99.95?'g':v>=99.9?'a':'r',1],
+ cmp:['Complaints',d=>d.cmp,(v,d)=>v+' per 10,000',(v,d)=>v<=8?'g':v<=14?'a':'r',-1],
+ cpd:['Cost per Drop',d=>d.cpd,(v,d)=>curOf(d)+v.toFixed(2),(v,d)=>v<=d.cpt?'g':v<=d.cpt*1.08?'a':'r',-1],
+ vu:['Vehicle Utilisation',d=>d.card=='ic'?d.vu:null,(v,d)=>v+'%',(v,d)=>v>=85?'g':v>=75?'a':'r',1]};
+const mval=d=>MK[MAPS.k][1](d),mcol=d=>{const v=mval(d);return v==null?'x':MK[MAPS.k][3](v,d)},mtxt=d=>{const v=mval(d);return v==null?'Not on this scorecard':MK[MAPS.k][2](v,d)};
+const good=d=>{const v=mval(d);if(v==null)return -1e9;return MAPS.k=='cpd'?-(v/d.cpt):v*MK[MAPS.k][4]};
+const WHO=[['Employed','#1a1a1a'],['Contractor','#c2591c'],['Vendor driver','#8a8a80']],whoOf=d=>d.mix.indexOf(Math.max(...d.mix));
+const setMap=(k,v)=>{MAPS[k]=v;MV.cache=null;const y=scrollY;document.getElementById('main').innerHTML=P.map[2]();mapInit();scrollTo(0,y)};
+const mseg=(k,opts)=>`<span class="seg">${opts.map(([v,t])=>`<a class="${MAPS[k]==v?'on':''}" onclick="setMap('${k}','${v}')">${t}</a>`).join('')}</span>`;
+function mapPage(){const us=[...U()].sort((a,b)=>good(b)-good(a)),g=scopeG(),K=MK[MAPS.k],lines={};D.forEach(d=>lines[d.line]=(lines[d.line]||0)+1);
+ const noKPI=us.every(d=>mval(d)==null);
+ return `${head('Global Map','Every site on one map, coloured by how it is doing. Click a country or a site and the whole dashboard follows.')}
+<div class="lbbar"><small>Colour by</small>${mseg('k',Object.entries(MK).map(([k,v])=>[k,v[0]]))}</div>
+<div class="mapwrap"><div class="c mapc"><canvas id="gm"></canvas><div class="mtitle"><b>${scl()}</b>${SC.t=='global'?'15 countries, '+DALL.length+' sites':pl(D.length,'site')}</div>
+<div class="mzoom"><a onclick="mapZoom(1.6)" title="Zoom in">+</a><a onclick="mapZoom(.625)" title="Zoom out">&minus;</a><a onclick="mapZoom(0)" title="Back to ${scl()}">${ico('house')}</a></div>
+<div class="mlegend">${MAPS.by=='who'?WHO.map(w=>`<span><i style="background:${w[1]}"></i>${w[0]}</span>`).join(''):`<span><i style="background:var(--green)"></i>Good</span><span><i style="background:var(--amber)"></i>Watch</span><span><i style="background:var(--red)"></i>Act</span>`}<span><i style="background:#fff;border:2px solid var(--ink);width:7px;height:7px"></i>Own site</span><span><i class="sq" style="background:#fff;border:2px solid var(--ink);width:7px;height:7px"></i>Partner site</span><span>Bigger dot, more orders</span></div><div id="mtip"></div></div>
+<div class="c mside">${src('mx')}<h2>${one()?g.n:UW()=='Country'?'Countries':'Depots'}${one()?'':' by '+K[0]}</h2><p class="h">${one()?'Every map measure for this site.':noKPI?'Vehicle utilisation is on the Independent Contractors scorecard only. <a class="lnk2" href="#cards">Open Scorecards</a>':'Best first. Click one to open it, hover to find it on the map.'}</p>
+${one()?rows(Object.entries(MK).map(([k,v])=>{const x=v[1](g);return [v[0],x==null?chip('Not on this scorecard','n'):chip(v[2](x,g),v[3](x,g))]}))+rows([['Scorecard','<b>'+SCD[g.card].n+'</b>'],['Site',g.own?'<b>Own site</b>':chip('Partner site','n')],['Service line','<b>'+g.line+'</b>'+(g.ex?' '+chip('Example','n'):'')]])
+:us.map((d,i)=>`<a class="drow" onclick="drill('${d.n}')" onmouseenter="MV.hi='${d.n}'" onmouseleave="MV.hi=null"><span class="rk ${mcol(d)=='x'?'':mcol(d)}">${i+1}</span><div><b>${d.grp?flag(d.n):''}${d.n}</b><small>${d.grp?d.k+' sites, ':''}${d.card?SCD[d.card].n:'2 scorecards'}${d.ex?', example':''}</small></div>${mval(d)==null?chip('n/a','n'):chip(mtxt(d),mcol(d))}</a>`).join('')}</div></div>
+<div class="g3">
+<div class="c">${src('os')}<h2>Who Drives</h2><p class="h">Share of drops in ${scl()}.</p>${rows([['Employed',bar(g.mix[0])+'<b>'+g.mix[0]+'%</b>'],['Independent contractor',bar(g.mix[1])+'<b>'+g.mix[1]+'%</b>'],['Vendor driver',bar(g.mix[2])+'<b>'+g.mix[2]+'%</b>']])}</div>
+<div class="c">${src('mn')}<h2>Sites</h2><p class="h">Own network and partners.</p>${rows([['Own sites','<b>'+D.filter(d=>d.own).length+'</b>'],['Partner sites','<b>'+D.filter(d=>!d.own).length+'</b>','Examples until the partner list is loaded'],['Scorecards in view','<b>'+cardsHere().map(c=>SCD[c].n).join(', ')+'</b>']])}</div>
+<div class="c">${src('mn')}<h2>Service Lines</h2><p class="h">Sites by their main service line. ${chip('Example','n')}</p>${rows(Object.entries(lines).sort((a,b)=>b[1]-a[1]).map(l=>[l[0],'<b>'+pl(l[1],'site')+'</b>']))}</div></div>
+<p class="sec">More</p>
+${more('How the Map Works','Real outlines, live colours, and a click takes the whole dashboard with it',rows([['Colours','<b>From the scorecard</b>','Each site and country is coloured by the measure you pick, using its own scorecard'],['Click a country or a site','<b>The dashboard follows</b>','Every other page then shows that country or site'],['Country and state outlines','<b>Real map data</b>','Natural Earth outlines. In the live product the same view sits on the Finmile OS map'],['Site positions','<b>UK sites are real places</b>','Elsewhere the city is real and the site is an example']]))}`}
+
+// The map itself. Drawn on a canvas from real country outlines, so it works anywhere the page opens.
+const MV={hi:null,cache:null,view:null,intro:0};
+const CID={826:'United Kingdom',276:'Germany',250:'France',56:'Belgium',203:'Czech Republic',380:'Italy',752:'Sweden',642:'Romania',40:'Austria',208:'Denmark',756:'Switzerland',840:'United States',484:'Mexico',340:'Honduras',764:'Thailand'};
+function mapStop(){cancelAnimationFrame(MV.raf);MV.raf=0;MV.cv=null}
+function mapGeo(){if(MV.geo)return true;if(!(window.d3&&window.topojson&&window.W110))return false;
+ const f=(w)=>topojson.feature(w,w.objects.countries).features;MV.lo=f(W110);MV.hiF=f(W50);MV.bord=topojson.mesh(W50,W50.objects.countries,(a,b)=>a!==b);MV.st=topojson.mesh(USST,USST.objects.states,(a,b)=>a!==b);
+ MV.cf={};MV.hiF.forEach(x=>{const n=CID[+x.id];if(n)MV.cf[n]=x});MV.geo=1;return true}
+function mapTarget(){const W=MV.W,H=MV.H;if(SC.t=='global')return [W/2,H/2,W];const pad=SC.t=='depot'?2.4:SC.t=='region'?1.4:1.8,xs=[],ys=[];
+ D.forEach(d=>[[-1,-1],[1,1],[-1,1],[1,-1]].forEach(o=>{const p=MV.proj([d.ll[1]+o[0]*pad*1.5,d.ll[0]+o[1]*pad]);xs.push(p[0]);ys.push(p[1])}));
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cap={continent:9,country:26,region:34,depot:30}[SC.t];
+ const k=Math.min(cap,.84*Math.min(W/(x1-x0),H/(y1-y0)));return [(x0+x1)/2,(y0+y1)/2,W/k]}
+function mapZoom(f){const v=MV.cur,t=f?[v[0],v[1],Math.min(MV.W,Math.max(MV.W/60,v[2]/f))]:mapTarget();mapFly(t,500)}
+function mapFly(t,ms){MV.from=MV.cur.slice();MV.to=t;MV.t0=performance.now();MV.ms=ms||Math.max(700,Math.min(1700,d3.interpolateZoom(MV.from,t).duration*.55));MV.ip=d3.interpolateZoom(MV.from,t);MV.cache=null}
+function mapInit(){const cv=document.getElementById('gm');if(!cv)return;const tip=document.getElementById('mtip');
+ if(!mapGeo()){cv.parentNode.innerHTML='<p class="h" style="padding:40px;margin:0">The map could not load here. The ranking next to it still works.</p>';return}
+ const W=cv.parentNode.clientWidth,H=Math.round(Math.max(300,Math.min(600,W*.6))),dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';
+ const resized=MV.W&&MV.W!=W;MV.W=W;MV.H=H;MV.dpr=dpr;MV.cv=cv;MV.ctx=cv.getContext('2d');MV.proj=d3.geoEqualEarth().fitExtent([[12,12],[W-12,H-12]],{type:'Sphere'});MV.cache=null;
+ const css=getComputedStyle(document.documentElement),cv2=n=>css.getPropertyValue(n).trim();MV.col={g:cv2('--green')||'#2f9463',a:cv2('--amber')||'#dd9a3a',r:cv2('--red')||'#cf4444',x:'#b5b5aa'};MV.soft={g:'#cfe6d7',a:'#f5dfb4',r:'#f1c6c2',x:'#dcdbd0'};
+ const tgt=mapTarget();if(!MV.cur||resized){MV.cur=[W/2,H/2,W*1.35];MV.intro=performance.now()}
+ mapFly(tgt);if(location.search.includes('still')){MV.cur=tgt.slice();MV.to=null;MV.intro=-1e6}
+ const pos=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]},scr=d=>{const p=MV.proj([d.ll[1],d.ll[0]]),k=W/MV.cur[2];return [(p[0]-MV.cur[0])*k+W/2,(p[1]-MV.cur[1])*k+H/2]};MV.scr=scr;
+ const hit=m=>{let best=null,bd=14;DALL.forEach(d=>{const s=scr(d),dd=Math.hypot(s[0]-m[0],s[1]-m[1]);if(dd<bd){bd=dd;best=d}});if(best)return {d:best};
+  const k=W/MV.cur[2],ll=MV.proj.invert([(m[0]-W/2)/k+MV.cur[0],(m[1]-H/2)/k+MV.cur[1]]);if(!ll)return null;for(const n in MV.cf)if(d3.geoContains(MV.cf[n],ll))return {c:n};return null};
+ let drag=null;
+ cv.onpointerdown=e=>{if(e.pointerType=='touch')return;drag={m:pos(e),v:MV.cur.slice(),moved:0};cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{const m=pos(e);if(drag){const k=W/MV.cur[2],dx=m[0]-drag.m[0],dy=m[1]-drag.m[1];if(Math.hypot(dx,dy)>4)drag.moved=1;if(drag.moved){MV.to=null;MV.cur=[drag.v[0]-dx/k,drag.v[1]-dy/k,drag.v[2]];MV.cache=null;tip.style.display='none'}return}
+  const h=hit(m);MV.hov=h;cv.classList.toggle('pt',!!h);if(!h){tip.style.display='none';return}
+  const line=(a,b)=>`<span>${a}<em>${b}</em></span>`;let t;
+  if(h.d){const d=h.d;t=`<b>${d.n}</b>${line('Country',DEPC[d.n])}${line(MK[MAPS.k][0],mtxt(d))}${line('Score',d.score+' of 100')}${line('Orders, 4 weeks',fmt(d.o))}${line('Who drives',WHO[whoOf(d)][0]+' '+d.mix[whoOf(d)]+'%')}${line('Service line',d.line)}${line('Site',d.own?'Own':'Partner')}<small>${d.ex?'Example site. ':''}Click to open</small>`}
+  else{const g=cgrp(h.c);t=`<b>${h.c}</b>${line(MK[MAPS.k][0],mtxt(g))}${line('Score',g.score+' of 100')}${line('Sites',g.k)}${line('Scorecard',SCD[g.card].n)}${line('Contractors',g.mix[1]+'% of drops')}<small>Click to open</small>`}
+  tip.innerHTML=t;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(W-tw-6,m[0]+16))+'px';tip.style.top=Math.max(6,Math.min(H-th-6,m[1]+16))+'px'};
+ cv.onpointerup=e=>{const d=drag;drag=null;if(d&&d.moved)return;const h=hit(pos(e));if(!h)return;const n=h.d?h.d.n:h.c;if(SC.n==n)return;tip.style.display='none';drill(n)};
+ cv.onpointerleave=()=>{MV.hov=null;tip.style.display='none'};
+ if(!MV.raf)MV.raf=requestAnimationFrame(mapFrame);
+ if(!MV.rz){MV.rz=1;addEventListener('resize',()=>{if(MV.cv&&document.getElementById('gm')&&document.getElementById('gm').parentNode.clientWidth!=MV.W)mapInit()})}}
+function mapBase(ctx,fine){const W=MV.W,H=MV.H,dpr=MV.dpr,k=W/MV.cur[2],tx=W/2-MV.cur[0]*k,ty=H/2-MV.cur[1]*k,path=d3.geoPath(MV.proj,ctx),inC={};
+ D.forEach(d=>inC[DEPC[d.n]]=1);
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#f8f8f1';ctx.fillRect(0,0,W,H);ctx.setTransform(dpr*k,0,0,dpr*k,dpr*tx,dpr*ty);
+ ctx.beginPath();path({type:'Sphere'});ctx.fillStyle='#fdfdf9';ctx.fill();ctx.lineWidth=1/k;ctx.strokeStyle='#e1e1d7';ctx.stroke();
+ ctx.beginPath();path(d3.geoGraticule10());ctx.lineWidth=.5/k;ctx.strokeStyle='#eeeee6';ctx.stroke();
+ const feats=fine?MV.hiF:MV.lo;ctx.beginPath();feats.forEach(f=>{if(!CID[+f.id])path(f)});ctx.fillStyle='#e9e8de';ctx.fill();
+ feats.forEach(f=>{const n=CID[+f.id];if(!n)return;const g=cgrp(n),c=MAPS.by=='who'?'x':mcol(g);ctx.beginPath();path(f);ctx.globalAlpha=inC[n]?1:.45;ctx.fillStyle=MV.soft[c];ctx.fill();ctx.globalAlpha=1});
+ ctx.beginPath();path(fine?MV.bord:topojson.mesh(W110,W110.objects.countries,(a,b)=>a!==b));ctx.lineWidth=.7/k;ctx.strokeStyle='#fff';ctx.stroke();
+ if(fine&&k>3.5&&D.some(d=>DEPC[d.n]=='United States')){ctx.beginPath();path(MV.st);ctx.lineWidth=.6/k;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.stroke()}
+ if(SC.t!='global'&&SC.t!='continent'){const c=SC.t=='country'?SC.n:SC.t=='region'?RGN[SC.n].c:DEPC[SC.n],f=(fine?MV.hiF:MV.lo).find(x=>CID[+x.id]==c);if(f){ctx.beginPath();path(f);ctx.lineWidth=1.3/k;ctx.strokeStyle='rgba(26,26,26,.55)';ctx.stroke()}}
+ ctx.setTransform(dpr,0,0,dpr,0,0)}
+function mapFrame(){const now=performance.now();if(!MV.cv||!document.body.contains(MV.cv)){MV.raf=0;return}MV.raf=requestAnimationFrame(mapFrame);
+ const ctx=MV.ctx,W=MV.W,H=MV.H,dpr=MV.dpr;let moving=false;
+ if(MV.to){const t=Math.min(1,(now-MV.t0)/MV.ms);MV.cur=MV.ip(d3.easeCubicInOut(t));if(t>=1){MV.cur=MV.to.slice();MV.to=null}else moving=true}
+ if(moving){mapBase(ctx,false)}else{if(!MV.cache){const oc=document.createElement('canvas');oc.width=W*dpr;oc.height=H*dpr;mapBase(oc.getContext('2d'),true);MV.cache=oc}ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(MV.cache,0,0);ctx.setTransform(dpr,0,0,dpr,0,0)}
+ const k=W/MV.cur[2],hov=MV.hov&&MV.hov.c||(CTRY[MV.hi]?MV.hi:null);
+ if(hov&&MV.cf[hov]){const tx=W/2-MV.cur[0]*k,ty=H/2-MV.cur[1]*k;ctx.setTransform(dpr*k,0,0,dpr*k,dpr*tx,dpr*ty);ctx.beginPath();d3.geoPath(MV.proj,ctx)(moving?MV.lo.find(x=>CID[+x.id]==hov):MV.cf[hov]);ctx.lineWidth=1.8/k;ctx.strokeStyle='#1a1a1a';ctx.stroke();ctx.setTransform(dpr,0,0,dpr,0,0)}
+ const inS2={};D.forEach(d=>inS2[d.n]=1);const intro=(now-MV.intro)/1000,labels=[];
+ [...DALL].sort((a,b)=>(inS2[a.n]?1:0)-(inS2[b.n]?1:0)).forEach((d,i)=>{const s=MV.scr(d);if(s[0]<-30||s[0]>W+30||s[1]<-30||s[1]>H+30)return;
+  const on=inS2[d.n],c=MAPS.by=='who'?WHO[whoOf(d)][1]:MV.col[mcol(d)],rc=MAPS.by=='who'?'x':mcol(d);
+  const delay=.25+((d.ll[1]+130)/250)*.9,a=Math.max(0,Math.min(1,(intro-delay)/.45)),pop=a<1?d3.easeBackOut(a):1;if(a<=0)return;
+  let r=(3+Math.sqrt(d.o)/26)*(on?1:.62)*Math.min(1.45,.66+k/14)*pop;const hl=MV.hi==d.n||(MV.hov&&MV.hov.d==d)||(CTRY[MV.hi]&&DEPC[d.n]==MV.hi);if(hl)r*=1.35;
+  if(on&&a>=1){const per=rc=='r'?1500:rc=='a'?2600:3800,rings=rc=='r'?2:1;for(let j=0;j<rings;j++){const ph=((now+i*211+j*per/2)%per)/per;ctx.beginPath();ctx.arc(s[0],s[1],r+ph*(rc=='r'?16:11),0,6.2832);ctx.strokeStyle=c;ctx.globalAlpha=(1-ph)*(rc=='r'?.55:.32);ctx.lineWidth=1.5;ctx.stroke()}ctx.globalAlpha=1}
+  ctx.globalAlpha=on?1:.5;ctx.beginPath();if(d.own)ctx.arc(s[0],s[1],r,0,6.2832);else ctx.rect(s[0]-r*.9,s[1]-r*.9,r*1.8,r*1.8);ctx.fillStyle=on?c:'#b5b5aa';ctx.fill();ctx.lineWidth=hl?2.2:1.4;ctx.strokeStyle=hl?'#1a1a1a':'#fff';ctx.stroke();ctx.globalAlpha=1;
+  if(on&&!moving&&(D.length<=12||hl))labels.push([s[0]+r+5,s[1]+4,d.n,hl])});
+ ctx.font='600 11.5px "DM Sans",system-ui,sans-serif';ctx.textBaseline='alphabetic';
+ if(!moving&&(SC.t=='global'||SC.t=='continent')){const seen=[];(SC.t=='global'?CONTS.map(t=>[t,DALL.filter(d=>CTRY[DEPC[d.n]].cont==t),tgrp(t)]):U().map(g=>[g.n,D.filter(d=>DEPC[d.n]==g.n),g])).forEach(([n,ds,g])=>{const p=ds.map(MV.scr),x=p.reduce((a,q)=>a+q[0],0)/p.length,y=Math.min(...p.map(q=>q[1]))-16;if(seen.some(q=>Math.abs(q[0]-x)<70&&Math.abs(q[1]-y)<18))return;seen.push([x,y]);labels.push([x,y,n+'  '+(mval(g)==null?'':MK[MAPS.k][2](mval(g),g)),1,1])})}
+ labels.forEach(([x,y,t,b,mid])=>{const w=ctx.measureText(t).width+12;if(mid)x-=w/2;x=Math.max(4,Math.min(W-w-4,x));ctx.fillStyle=b?'rgba(26,26,26,.92)':'rgba(255,255,255,.92)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y-13,w,19,5):ctx.rect(x,y-13,w,19);ctx.fill();if(!b){ctx.strokeStyle='#d2d2c7';ctx.lineWidth=1;ctx.stroke()}ctx.fillStyle=b?'#fff':'#1a1a1a';ctx.fillText(t,x+6,y+1)})}
+
+// ---- Pages that follow the scorecard
+P.map=['globe','Global Map',mapPage];
+P.cards=['sliders','Scorecards',cardsPage];
+{const w0=P.week[2],p0=P.people[2],l0=P.leaders[2],f0=P.fleet[2];
+ P.week[2]=()=>isIC()?weekIC():w0();
+ P.people[2]=()=>isIC()?contractorsPage():p0();
+ P.leaders[2]=()=>isIC()?contractorsPage():l0();
+ P.fleet[2]=()=>{if(!isIC())return f0();const g=scopeG();return f0().replace('<div class="tiles">',`<div class="c" style="margin:0 0 16px">${src('mx')}<h2>Company Vehicles Only</h2><p class="h">Drivers here are mostly contractors with their own vehicles. Checks, damage and miles on this page cover company vehicles and the ${g.mix[0]}% of drops done by employed drivers.</p>${rows([['Vehicle utilisation',chip(g.vu+'%',rag(g.sV)),'On the contractor scorecard at 10%. The definition is to agree with the US team'],['Contractor vehicles',chip('Not checked','n'),'Vehicle checks are not run on vehicles the contractors own']])}</div><div class="tiles">`)}}
+const groupGrid=()=>{const ic=U().filter(d=>d.card=='ic').map(d=>d.n);return groupGrid0()+(ic.length?`<p class="h" style="margin:12px 0 0">${ic.join(', ')} ${ic.length==1?'is':'are'} scored on the Independent Contractors scorecard. Hours are not tracked for contractors, and checks and damage there cover company vehicles only. <a class="lnk2" href="#cards">Open Scorecards</a></p>`:'')};
+// ================= end of Version 5 =================
+go();addEventListener('hashchange',go);
+</script>
+<script src="assets/map-tweaks.js"></script><script src="assets/config.js"></script><script src="assets/comments.js"></script>
+</body></html>
