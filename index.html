@@ -389,24 +389,24 @@ const DANS=['Safe to drive','Booked in for repair','Off the road','Awaiting repa
 const REGIONAL_SET=false;
 const dtRow=(what,dep,kind,cat,cBy,cAt,cFrom,times,days,ans,aBy,aAt,fix,cm)=>({what,dep,kind,cat,cBy,cAt,cFrom,times,days,ans,aBy,aAt,fix,cm});
 const DT=[
- dtRow('Van P3, brake warning light','Portsmouth','van',1,'Depot manager','21 Nov','',2,3,'','','','',''),
- dtRow('Van L3, bumper scuff','Luton','van',2,'','19 Oct','',1,38,'','','','',''),
- dtRow('Van E2, nearside mirror broken','Exeter','van',1,'','24 Nov','',3,2,'','','','',''),
- dtRow('Pallet truck 1, wheel worn','Luton','pallet truck',0,'','','',1,3,'','','','',''),
+ dtRow('Van P3, brake warning light','Portsmouth','van',1,'Depot manager','21 Nov','',2,3,'','Depot manager','23 Nov','','Driver says it comes and goes. Checking with the garage'),
+ dtRow('Van L3, bumper scuff','Luton','van',2,'','19 Oct','',1,38,'','Depot manager','2 Nov','','Minor, will do it with the next service'),
+ dtRow('Van E2, nearside mirror broken','Exeter','van',1,'','24 Nov','',3,2,'','Depot manager','25 Nov','','Looking at it today, van on a short route for now'),
+ dtRow('Pallet truck 1, wheel worn','Luton','pallet truck',0,'','','',1,3,'','Depot supervisor','24 Nov','','New wheel ordered'),
  dtRow('Van L1, rear door dent','Luton','van',2,'Depot manager','23 Oct','',2,34,'Quote pending','Depot manager','12 Nov','','Bodyshop is quoting for the panel'),
  dtRow('Van Y2, windscreen crack in the driver\'s view','York','van',1,'Depot manager','25 Nov','Cosmetic',1,1,'Off the road','Depot manager','25 Nov','','Replacement windscreen fitted Tuesday'),
  dtRow('Van K2, reverse light out','Kent','van',1,'Depot supervisor','23 Nov','',1,4,'Booked in for repair','Depot supervisor','23 Nov','Fri 27 Nov','Garage can take it on Friday'),
  dtRow('Forklift 2, mast chain','Portsmouth','forklift',0,'','','',4,9,'Booked in for repair','Depot manager','17 Nov','Was due 18 Nov','Engineer booked, waiting on the part'),
- dtRow('Van N4, interior trim loose','Nottingham','van',2,'Depot supervisor','22 Nov','',1,6,'Safe to drive','Depot supervisor','22 Nov','','')];
+ dtRow('Van N4, interior trim loose','Nottingham','van',2,'Depot supervisor','22 Nov','',1,6,'Safe to drive','Depot supervisor','22 Nov','','Clipped back in, will keep an eye on it')];
 WORLD.filter(w=>w[0]!=UK).forEach((w,i)=>{const d=Object.values(w[3])[i%2][0],r=rng('dmg'+d),I=(a,b)=>Math.round(a+r()*(b-a)),V='Van '+w[1].toUpperCase()+(i%3+1)+', ',
- T=[[V+'brake warning light','van',1,'',2,3,'','','',''],
-  [V+'nearside mirror broken','van',1,'Depot manager',3,2,'Awaiting repair','Depot manager','','Part on order'],
-  [V+'rear door dent','van',2,'Depot manager',1,12,'Booked in for repair','Depot manager','Mon 14 Dec','Bodyshop booked'],
-  [V+'tail light cracked','van',1,'',1,1,'','','',''],
-  [V+'paint scratch on the side','van',2,'',2,35,'','','',''],
-  ['Pallet truck, brake','pallet truck',0,'',3,1,'Off the road','Depot supervisor','','Taken out of use'],
-  [V+'windscreen chip','van',2,'Depot supervisor',1,7,'Safe to drive','Depot supervisor','','Small chip, outside the driver\'s view']][i%7];
- DT.push(dtRow(T[0],d,T[1],T[2],T[3],'24 Nov','',Math.max(1,T[4]+I(-1,1)),Math.max(1,T[5]+I(-1,4)),T[6],T[7],'24 Nov',T[8],T[9]))});
+ T=[[V+'brake warning light','van',1,'',2,3,'','Depot manager','',['Asked the driver for a photo of the dash','Garage checking it tomorrow morning','Went off after a restart, keeping an eye on it']],
+  [V+'nearside mirror broken','van',1,'Depot manager',3,2,'Awaiting repair','Depot manager','',['Part on order','Mirror ordered, due Thursday','Waiting on the part from the dealer']],
+  [V+'rear door dent','van',2,'Depot manager',1,12,'Booked in for repair','Depot manager','Mon 14 Dec',['Bodyshop booked','Booked with the usual bodyshop','Slot confirmed for the 14th']],
+  [V+'tail light cracked','van',1,'',1,1,'','Depot supervisor','',['Spare light at the depot, fitting tomorrow','Taped for now, new lens ordered','Driver to swap vans until fixed']],
+  [V+'paint scratch on the side','van',2,'',2,35,'','Depot manager','',['Will get a price with the next service','Low priority, waiting for a quiet week','Photo taken, will decide next week']],
+  ['Pallet truck, brake','pallet truck',0,'',3,1,'Off the road','Depot supervisor','',['Taken out of use','Out of use, engineer called','Tagged and parked, using the spare']],
+  [V+'windscreen chip','van',2,'Depot supervisor',1,7,'Safe to drive','Depot supervisor','',['Small chip, outside the driver\'s view','Chip only, repair kit used','Checked, not in the driver\'s view']]][i%7];
+ DT.push(dtRow(T[0],d,T[1],T[2],T[3],'24 Nov','',Math.max(1,T[4]+I(-1,1)),Math.max(1,T[5]+I(-1,4)),T[6],T[7],'24 Nov',T[8],T[9][Math.floor(i/7)%3]))});
 // Status, from the agreed rules. Escalation follows the rules, not the fix-by date.
 const dtStat=x=>{const late=()=>REGIONAL_SET?['Overdue, escalated','r']:['Overdue, regional not set','r'];
  if(x.cat==1)return x.ans?['On track','g']:x.days>2?late():['Comment needed','a'];
